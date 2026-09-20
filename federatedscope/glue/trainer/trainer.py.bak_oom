@@ -1,0 +1,881 @@
+import torch
+import logging
+try:
+    import deepspeed
+    from deepspeed import DeepSpeedEngine
+except:
+    deepspeed = None
+    DeepSpeedEngine = None
+from federatedscope.register import register_trainer
+from federatedscope.core.trainers import GeneralTorchTrainer
+from federatedscope.core.trainers.context import CtxVar
+from federatedscope.core.trainers.enums import MODE, LIFECYCLE
+from federatedscope.core.monitors.monitor import Monitor
+from federatedscope.core.auxiliaries.optimizer_builder import get_optimizer
+from federatedscope.core.auxiliaries.scheduler_builder import get_scheduler
+from federatedscope.glue.model.adapter_builder import AdapterModel
+from federatedscope.core.privacy.laplace_noise import get_laplace_mechanism
+from datasets import load_metric
+import numpy as np
+import gc
+
+logger = logging.getLogger(__name__)
+
+
+def _unwrap_model(model):
+    return model.model if isinstance(model, AdapterModel) else model
+
+
+def _is_offloaded_or_meta_model(model):
+    base_model = _unwrap_model(model)
+    if getattr(base_model, 'hf_device_map', None):
+        return True
+    try:
+        return any(getattr(param, 'is_meta', False)
+                   for param in base_model.parameters())
+    except Exception:
+        return False
+
+
+def _resolve_model_input_device(model, fallback_device):
+    base_model = _unwrap_model(model)
+    try:
+        embed = base_model.get_input_embeddings()
+        if embed is not None and hasattr(embed, 'weight') and \
+                embed.weight is not None:
+            return embed.weight.device
+    except Exception:
+        pass
+    return fallback_device
+
+
+class GLUETrainer(GeneralTorchTrainer):
+    def __init__(self, **kwargs):
+        # 从kwargs中提取配置信息
+        cfg = kwargs.get('cfg', kwargs.get('config'))
+        model = kwargs.get('model')
+        data = kwargs.get('data')
+        device = kwargs.get('device')
+        monitor = kwargs.get('monitor')
+        
+        # 初始化隐私保护机制属性，必须在调用父类初始化前完成
+        self.privacy_enabled = cfg.federate.privacy_enabled if cfg and hasattr(cfg.federate, 'privacy_enabled') else False
+        self.laplace_epsilon = cfg.federate.laplace_epsilon if cfg and hasattr(cfg.federate, 'laplace_epsilon') else 1.5
+        self.privacy_mechanism = None
+        if self.privacy_enabled:
+            self.privacy_mechanism = get_laplace_mechanism(epsilon=self.laplace_epsilon)
+            logger.info(f"隐私保护已启用: 拉普拉斯噪声，ε={self.laplace_epsilon}")
+        
+        # 调用父类初始化方法，使用正确的参数顺序
+        super(GLUETrainer, self).__init__(model, data, device, cfg, monitor=monitor)
+        
+        # 初始化数据集切换和显存监控相关属性
+        self.data_manager = data  # 数据集管理器
+        self.available_datasets = {}
+        self.current_dataset = None
+        self.original_batch_size = getattr(cfg.train, 'batch_size', 32) if cfg and hasattr(cfg, 'train') else 32
+        self.current_batch_size = self.original_batch_size
+        self.memory_usage_history = []
+        self.memory_warning_threshold = 0.8  # 显存警告阈值（80%）
+        self.memory_critical_threshold = 0.9  # 显存临界阈值（90%）
+        
+        # 初始化可用数据集
+        if data:
+            self._initialize_datasets()
+            
+    def _hook_on_fit_start_numerical_precision(self, ctx):
+        if self.cfg.train.is_enable_half:
+            if not ctx.cfg.llm.deepspeed.use:
+                ctx.model = ctx.model.half()
+
+    def _hook_on_fit_start_init(self, ctx):
+        if ctx.cfg.llm.deepspeed.use:
+            # Enable deepspeed
+            # TODO: save ctx.optimizer and ctx.scheduler
+            # TODO: should clients share the same `ctx.model_engine`?
+            assert deepspeed is not None, "Please install deepspeed."
+            if not hasattr(ctx, 'model_engine'):
+                ctx.model_engine, ctx.optimizer, _, ctx.scheduler = \
+                    deepspeed.initialize(
+                        config=ctx.cfg.llm.deepspeed.ds_config,
+                        model=ctx.model,
+                        model_parameters=filter(lambda p: p.requires_grad,
+                                                ctx.model.parameters()),
+                    )
+            # Enable all cards from 0
+            ctx.device = ctx.model_engine.local_rank
+            if ctx.cfg.train.is_enable_half:
+                ctx.fp16 = ctx.model_engine.fp16_enabled()
+        else:
+            # prepare model and optimizer
+            if _is_offloaded_or_meta_model(ctx.model):
+                logger.info('Skip ctx.model.to(%s): GLUE model is offloaded '
+                            'or contains meta tensors.', ctx.device)
+            else:
+                ctx.model.to(ctx.device)
+            if ctx.cur_mode in [MODE.TRAIN, MODE.FINETUNE]:
+                # Keep optimizer/scheduler fully config-driven for fair
+                # method comparison on GLUE benchmarks.
+                ctx.optimizer = get_optimizer(ctx.model,
+                                              **ctx.cfg[ctx.cur_mode].optimizer)
+                ctx.scheduler = get_scheduler(ctx.optimizer,
+                                              **ctx.cfg[ctx.cur_mode].scheduler)
+
+        import time
+
+        # 记录训练开始时间
+        self.fit_start_time = time.time()
+
+        # prepare statistics
+        ctx.loss_batch_total = CtxVar(0., LIFECYCLE.ROUTINE)
+        ctx.loss_regular_total = CtxVar(0., LIFECYCLE.ROUTINE)
+        ctx.num_samples = CtxVar(0, LIFECYCLE.ROUTINE)
+        ctx.ys_true = CtxVar([], LIFECYCLE.ROUTINE)
+        ctx.ys_pred = CtxVar([], LIFECYCLE.ROUTINE)    # modified by me, for GLUE
+
+        # 记录训练开始时的显存使用情况
+        is_cuda = torch.cuda.is_available() and (
+            (hasattr(ctx.device, 'type') and ctx.device.type == 'cuda') or
+            str(ctx.device).startswith('cuda'))
+        if is_cuda:
+            torch.cuda.empty_cache()
+            gc.collect()
+            initial_memory = torch.cuda.memory_allocated() / 1024**3  # GB
+            logger.info(f"训练开始时显存使用: {initial_memory:.3f} GB")
+            self.memory_usage_history.append({
+                'round': ctx.state if hasattr(ctx, 'state') else 0,
+                'memory_usage_gb': initial_memory,
+                'batch_size': self.current_batch_size
+            })
+
+            # 初始化性能历史记录
+            if not hasattr(self, 'performance_history'):
+                self.performance_history = []
+                self.resource_usage_history = []
+
+        # 初始化LoRA融合权重
+        if not hasattr(ctx, 'lora_fusion_weights'):
+            ctx.lora_fusion_weights = {
+                'local': 0.7,
+                'global': 0.3
+            }  # 初始化动态加权融合权重
+
+        # 如果指定了当前数据集，切换到该数据集
+        if self.current_dataset:
+            self.switch_dataset(self.current_dataset)
+            logger.info(f"已切换到数据集: {self.current_dataset}")
+
+        # 初始化本地模型字典，用于协同推理
+        self.local_models = {}
+
+        # 注册协同推理钩子
+        if not hasattr(ctx, 'hooks_on_batch_forward_inference'):
+            ctx.hooks_on_batch_forward_inference = []
+        if self._hook_on_batch_forward_inference not in \
+                ctx.hooks_on_batch_forward_inference:
+            ctx.hooks_on_batch_forward_inference.append(
+                self._hook_on_batch_forward_inference)
+
+        # 设置梯度累积步数
+        self.grad_accum_steps = ctx.cfg.train.grad_accum_steps if \
+            hasattr(ctx.cfg.train, 'grad_accum_steps') else 1
+
+    def _hook_on_batch_forward(self, ctx):
+        # 记录当前批次大小
+        if hasattr(self, 'current_batch_size'):
+            # 这里可以在需要时应用动态批次大小调整
+            pass
+            
+        model_input_device = _resolve_model_input_device(ctx.model,
+                                                         ctx.device)
+        input_ids = ctx.data_batch['input_ids'].to(model_input_device)
+        labels = ctx.data_batch['label'].to(model_input_device)
+        attention_mask = ctx.data_batch['attention_mask'].to(
+            model_input_device)
+        
+        if ctx.cfg.llm.deepspeed.use:
+            outputs = ctx.model_engine(input_ids=input_ids,
+                                       labels=labels,
+                                       attention_mask=attention_mask)
+        else:
+            outputs = ctx.model(input_ids=input_ids,
+                                labels=labels,
+                                attention_mask=attention_mask)
+
+        preds = outputs.logits.argmax(dim=-1)  # modified by me, for GLUE
+        loss = outputs.loss
+        if torch.isnan(loss):
+            ctx.skip_this_batch = CtxVar(True, LIFECYCLE.BATCH)
+            logger.warning('Skip the batch due to the loss is NaN, '
+                           'it may be caused by exceeding the precision or '
+                           'invalid labels.')
+        else:
+            ctx.skip_this_batch = CtxVar(False, LIFECYCLE.BATCH)
+
+        ctx.y_true = CtxVar(labels, LIFECYCLE.BATCH)
+        ctx.y_pred = CtxVar(preds, LIFECYCLE.BATCH)
+
+        ctx.loss_batch = CtxVar(loss, LIFECYCLE.BATCH)
+        ctx.batch_size = CtxVar(len(labels), LIFECYCLE.BATCH)
+        
+    def _hook_on_batch_forward_inference(self, ctx):
+        """
+        协同推理钩子函数，支持双LoRA并行架构的动态加权融合推理
+        """
+        # 记录当前批次大小
+        if hasattr(self, 'current_batch_size'):
+            # 这里可以在需要时应用动态批次大小调整
+            pass
+        
+        model_input_device = _resolve_model_input_device(ctx.model,
+                                                         ctx.device)
+        input_ids = ctx.data_batch['input_ids'].to(model_input_device)
+        labels = ctx.data_batch['label'].to(model_input_device) \
+            if 'label' in ctx.data_batch else None
+        attention_mask = ctx.data_batch['attention_mask'].to(
+            model_input_device)
+        
+        with torch.no_grad():
+            # 动态加权融合推理（双LoRA并行架构）
+            if hasattr(ctx, 'dual_lora_enabled') and ctx.dual_lora_enabled:
+                logger.debug("使用双LoRA并行架构进行动态加权融合推理")
+                
+                # 获取当前融合权重
+                if hasattr(ctx, 'fusion_weights'):
+                    global_weight = ctx.fusion_weights['global_lora_weight']
+                    local_weight = ctx.fusion_weights['local_lora_weight']
+                else:
+                    # 默认权重
+                    global_weight = 0.5
+                    local_weight = 0.5
+                
+                # 1. 使用本地LoRA进行推理
+                logger.debug(f"使用本地LoRA进行推理，权重: {local_weight}")
+                if ctx.cfg.llm.deepspeed.use:
+                    local_outputs = ctx.model_engine(input_ids=input_ids,
+                                               attention_mask=attention_mask)
+                else:
+                    local_outputs = ctx.model(input_ids=input_ids,
+                                        attention_mask=attention_mask)
+                local_logits = local_outputs.logits
+                
+                # 2. 使用全局LoRA进行推理
+                logger.debug(f"使用全局LoRA进行推理，权重: {global_weight}")
+                
+                # 临时切换到全局LoRA参数
+                original_lora_params = {}
+                for name, param in ctx.model.named_parameters():
+                    if 'lora_' in name and hasattr(ctx, 'global_lora_params') and name in ctx.global_lora_params:
+                        original_lora_params[name] = param.clone()
+                        param.data.copy_(ctx.global_lora_params[name])
+                
+                # 使用全局LoRA参数进行推理
+                if ctx.cfg.llm.deepspeed.use:
+                    global_outputs = ctx.model_engine(input_ids=input_ids,
+                                               attention_mask=attention_mask)
+                else:
+                    global_outputs = ctx.model(input_ids=input_ids,
+                                        attention_mask=attention_mask)
+                global_logits = global_outputs.logits
+                
+                # 恢复本地LoRA参数
+                for name, param in ctx.model.named_parameters():
+                    if name in original_lora_params:
+                        param.data.copy_(original_lora_params[name])
+                
+                # 3. 动态加权融合
+                logger.debug(f"融合本地和全局LoRA推理结果")
+                logits = global_weight * global_logits + local_weight * local_logits
+                
+                # 4. 更新融合权重（基于当前批次的性能）
+                if labels is not None:
+                    # 计算本地和全局推理的准确率
+                    local_preds = local_logits.argmax(dim=-1)
+                    global_preds = global_logits.argmax(dim=-1)
+                    
+                    local_acc = (local_preds == labels).float().mean().item()
+                    global_acc = (global_preds == labels).float().mean().item()
+                    
+                    # 动态调整权重 - 性能更好的LoRA获得更高权重
+                    alpha = 0.1  # 权重更新速率
+                    new_global_weight = global_weight + alpha * (global_acc - local_acc)
+                    new_global_weight = max(0.1, min(0.9, new_global_weight))  # 限制在0.1-0.9之间
+                    new_local_weight = 1.0 - new_global_weight
+                    
+                    # 更新融合权重
+                    if hasattr(ctx, 'fusion_weights'):
+                        ctx.fusion_weights['global_lora_weight'] = new_global_weight
+                        ctx.fusion_weights['local_lora_weight'] = new_local_weight
+                    else:
+                        ctx.fusion_weights = {
+                            'global_lora_weight': new_global_weight,
+                            'local_lora_weight': new_local_weight
+                        }
+                    
+                    logger.debug(f"动态调整融合权重: 全局={new_global_weight:.4f}, 本地={new_local_weight:.4f}")
+            else:
+                # 常规单LoRA推理
+                if ctx.cfg.llm.deepspeed.use:
+                    outputs = ctx.model_engine(input_ids=input_ids,
+                                               attention_mask=attention_mask)
+                else:
+                    outputs = ctx.model(input_ids=input_ids,
+                                        attention_mask=attention_mask)
+
+                logits = outputs.logits
+                
+                # 协同推理逻辑：检查是否有其他本地模型可用于协同推理
+                if hasattr(self, 'local_models') and self.local_models:
+                    # 收集多个模型的预测结果
+                    all_logits = [logits]
+                    
+                    for model_name, local_model in self.local_models.items():
+                        local_model.eval()
+                        if ctx.cfg.llm.deepspeed.use:
+                            local_outputs = local_model(input_ids=input_ids,
+                                                       attention_mask=attention_mask)
+                        else:
+                            local_outputs = local_model(input_ids=input_ids,
+                                                        attention_mask=attention_mask)
+                        
+                        local_logits = local_outputs.logits
+                        all_logits.append(local_logits)
+                    
+                    # 平均多个模型的logits（协同推理核心逻辑）
+                    logits = sum(all_logits) / len(all_logits)
+                    logger.info(f"执行协同推理，已聚合 {len(all_logits)} 个模型的预测结果")
+
+            preds = logits.argmax(dim=-1)
+            
+            # 处理损失
+            loss = None
+            if labels is not None:
+                if hasattr(outputs, 'loss'):
+                    loss = outputs.loss
+                else:
+                    loss_fn = torch.nn.CrossEntropyLoss()
+                    loss = loss_fn(logits, labels)
+                
+                if loss is not None and torch.isnan(loss):
+                    ctx.skip_this_batch = CtxVar(True, LIFECYCLE.BATCH)
+                    return
+                else:
+                    ctx.skip_this_batch = CtxVar(False, LIFECYCLE.BATCH)
+            else:
+                ctx.skip_this_batch = CtxVar(False, LIFECYCLE.BATCH)
+
+            ctx.y_true = CtxVar(labels, LIFECYCLE.BATCH) if labels is not None else None
+            ctx.y_pred = CtxVar(preds, LIFECYCLE.BATCH)
+
+            if loss is not None:
+                ctx.loss_batch = CtxVar(loss, LIFECYCLE.BATCH)
+            ctx.batch_size = CtxVar(len(input_ids), LIFECYCLE.BATCH)
+
+    def _hook_on_batch_backward(self, ctx):
+        if ctx.skip_this_batch:
+            return
+
+        # 在反向传播中添加L2正则化（近端优化）
+        l2_lambda = 0.005  # 根据流程文档设置的L2正则化系数
+        
+        # 计算L2正则化项
+        if not ctx.cfg.llm.deepspeed.use and l2_lambda > 0:
+            l2_reg = 0.0
+            for name, param in ctx.model.named_parameters():
+                # 只对LoRA参数和分类器参数应用L2正则化
+                if param.requires_grad and ('lora_' in name or 'classifier' in name):
+                    # 添加L2正则项（与初始全局LoRA参数的接近度约束）
+                    if hasattr(ctx, 'global_lora_params') and name in ctx.global_lora_params:
+                        # 使用近端优化，约束本地参数与全局参数的距离
+                        l2_reg += torch.norm(param - ctx.global_lora_params[name]) ** 2
+                    else:
+                        # 常规L2正则化
+                        l2_reg += torch.norm(param) ** 2
+            ctx.loss_batch = ctx.loss_batch + l2_lambda * l2_reg
+
+        if ctx.cfg.llm.deepspeed.use:
+            ctx.model_engine.backward(ctx.loss_task)
+            ctx.model_engine.step()
+        else:
+            ctx.optimizer.zero_grad()
+            ctx.loss_task.backward()
+
+            if ctx.grad_clip > 0:
+                torch.nn.utils.clip_grad_norm_(ctx.model.parameters(),
+                                               ctx.grad_clip)
+
+            # 保存更新前的参数用于平滑更新
+            prev_params = {}
+            for name, param in ctx.model.named_parameters():
+                if param.requires_grad and ('lora_' in name or 'classifier' in name):
+                    prev_params[name] = param.clone()
+
+            ctx.optimizer.step()
+
+            # 参数平滑更新 - 确保参数变化不会过大
+            smooth_factor = 0.8  # 平滑因子，0-1之间，越接近1变化越小
+            if hasattr(ctx, 'global_lora_params'):
+                for name, param in ctx.model.named_parameters():
+                    if param.requires_grad and ('lora_' in name or 'classifier' in name):
+                        if name in ctx.global_lora_params:
+                            # 使用全局参数作为平滑目标
+                            param.data = smooth_factor * param.data + (1 - smooth_factor) * prev_params[name]
+
+        if ctx.scheduler is not None:
+            ctx.scheduler.step()
+
+    def _hook_on_batch_end(self, ctx):
+        if ctx.skip_this_batch:
+            if ctx.cfg.llm.retry_on_nan_loss:
+                # Retry with new data in train and finetune
+                if ctx.cur_mode == MODE.TRAIN:
+                    self._run_batch(self.hooks_in_train, run_step=1)
+                elif ctx.cur_mode == MODE.FINETUNE:
+                    self._run_batch(self.hooks_in_ft, run_step=1)
+            return
+        
+        # 记录显存使用情况
+        is_cuda = torch.cuda.is_available() and (hasattr(ctx.device, 'type') and ctx.device.type == 'cuda' or str(ctx.device).startswith('cuda'))
+        if is_cuda:
+            current_memory = torch.cuda.memory_allocated() / 1024**3  # GB
+            
+            # 如果每批次显存增长过快，触发紧急批次大小调整
+            if len(self.memory_usage_history) > 0:
+                last_memory = self.memory_usage_history[-1]['memory_usage_gb']
+                # 如果显存使用增加超过1GB，立即减小批次大小
+                if current_memory - last_memory > 1.0:
+                    new_batch_size = max(1, int(self.current_batch_size * 0.7))
+                    logger.warning(f"显存增长过快，紧急调整批次大小从 {self.current_batch_size} 到 {new_batch_size}")
+                    self.current_batch_size = new_batch_size
+                    # 清理显存
+                    torch.cuda.empty_cache()
+                    gc.collect()
+        
+        # update statistics
+        ctx.num_samples += ctx.batch_size
+        ctx.loss_batch_total += ctx.loss_batch.item() * ctx.batch_size
+        ctx.loss_regular_total += float(ctx.get("loss_regular", 0.))
+        # cache label for evaluate, use extend not append
+        ctx.ys_true.extend(ctx.y_true.detach().cpu().numpy())
+        ctx.ys_pred.extend(ctx.y_pred.detach().cpu().numpy())
+        
+    def _hook_on_fit_end(self, ctx):
+        """
+        在训练结束时执行迭代验证和性能监控
+        1. 记录训练结束时的资源使用情况（显存、内存等）
+        2. 执行迭代验证，评估模型性能
+        3. 监控性能指标并记录到历史
+        4. 根据验证结果调整训练策略（如批次大小、学习率等）
+        """
+        import time
+        
+        # 记录训练结束时的资源使用情况
+        fit_end_time = time.time()
+        training_duration = fit_end_time - getattr(self, 'fit_start_time', fit_end_time)
+        
+        # 初始化性能历史记录（在访问前确保已初始化）
+        if not hasattr(self, 'performance_history'):
+            self.performance_history = []
+            self.resource_usage_history = []
+        
+        # 记录显存使用情况
+        is_cuda = torch.cuda.is_available() and (hasattr(ctx.device, 'type') and ctx.device.type == 'cuda' or str(ctx.device).startswith('cuda'))
+        if is_cuda:
+            final_memory = torch.cuda.memory_allocated() / 1024**3  # GB
+            peak_memory = torch.cuda.max_memory_allocated() / 1024**3  # GB
+            logger.info(f"训练结束时显存使用: {final_memory:.3f} GB, 峰值显存: {peak_memory:.3f} GB")
+            
+            self.resource_usage_history.append({
+                'round': ctx.state if hasattr(ctx, 'state') else 0,
+                'memory_usage_gb': final_memory,
+                'peak_memory_gb': peak_memory,
+                'batch_size': self.current_batch_size,
+                'training_duration_seconds': training_duration,
+                'samples_processed': ctx.num_samples if hasattr(ctx, 'num_samples') else 0
+            })
+            
+            # 检查显存使用并动态调整批次大小
+            self._adjust_batch_size_based_on_memory(final_memory)
+            
+            # 清理显存
+            torch.cuda.empty_cache()
+            gc.collect()
+        
+        # 重置本地模型参数缓存
+        if hasattr(ctx, 'model_engine') and ctx.cfg.llm.deepspeed.use:
+            ctx.model = ctx.model_engine.module
+        
+        # 原有评估逻辑
+        avg_loss = 0 if float(
+            ctx.num_samples) == 0 else ctx.loss_batch_total / float(
+                ctx.num_samples)
+        eval_results = {
+                f'{ctx.cur_split}_loss': ctx.loss_batch_total,
+                f'{ctx.cur_split}_total': ctx.num_samples,
+                f'{ctx.cur_split}_avg_loss': avg_loss,
+                f'{ctx.cur_split}_training_time': training_duration
+        }
+        
+        # GLUE任务评估
+        try:
+            glue_metric = load_metric('glue', ctx.cfg.data.type.split('@')[0], trust_remote_code=True)
+            eval_metric = glue_metric.compute(predictions=ctx.ys_pred, references=ctx.ys_true)
+            for k, v in eval_metric.items():
+                eval_results[f'{ctx.cur_split}_{k}'] = v
+            
+            logger.info(f"本地训练集评估结果: {eval_metric}")
+        except Exception as e:
+            logger.error(f"GLUE指标计算失败: {e}")
+        
+        # NOTE:
+        # Skip custom in-hook iterative validation here to avoid mutating
+        # ctx.mode/ctx.cur_split inside fit_end, which can lead to test/val
+        # mode-split mismatch warnings in the framework lifecycle.
+        
+        # 设置评估结果
+        setattr(ctx, 'eval_metrics', eval_results)
+        
+        # 性能监控：记录关键指标
+        logger.info(f"训练完成 - 轮次: {ctx.state if hasattr(ctx, 'state') else 0}, "
+                    f"样本数: {ctx.num_samples if hasattr(ctx, 'num_samples') else 0}, "
+                    f"平均损失: {avg_loss:.4f}, "
+                    f"训练时间: {training_duration:.2f}秒")
+        
+        # 基于验证结果的动态调整
+        if hasattr(self, 'performance_history') and len(self.performance_history) > 1:
+            # 检查性能是否提升
+            current_perf = self.performance_history[-1]['val_acc']
+            previous_perf = self.performance_history[-2]['val_acc']
+            
+            if current_perf < previous_perf * 0.95:  # 性能下降超过5%
+                logger.warning("验证性能显著下降，考虑调整训练策略")
+                # 可以在这里添加学习率调整、批次大小调整等逻辑
+                
+            elif current_perf > previous_perf * 1.05:  # 性能提升超过5%
+                logger.info("验证性能显著提升，继续当前训练策略")
+        
+        # 清理临时变量
+        if hasattr(self, 'fit_start_time'):
+            delattr(self, 'fit_start_time')
+        
+        # TODO: make this as a hook function
+        # Move trainable part to `cpu`, which can save memory but cost time
+        if ctx.cfg.llm.adapter.mv_to_cpu:
+            for p in ctx.model.parameters():
+                if p.requires_grad:
+                    p.data = p.to('cpu')
+                    if p.grad is not None:
+                        p.grad.data = p.grad.to('cpu')
+                        
+    def _initialize_datasets(self):
+        """
+        初始化可用数据集列表
+        """
+        if isinstance(self.data_manager, dict):
+            # 遍历数据字典，识别所有可用数据集
+            for key in self.data_manager.keys():
+                if isinstance(self.data_manager[key], dict) and 'train' in self.data_manager[key]:
+                    self.available_datasets[key] = self.data_manager[key]
+            
+            # 设置默认数据集
+            if self.available_datasets and not self.current_dataset:
+                self.current_dataset = list(self.available_datasets.keys())[0]
+                logger.info(f"自动设置默认数据集: {self.current_dataset}")
+        
+    def switch_dataset(self, dataset_name):
+        """
+        切换到指定数据集
+        参数:
+            dataset_name: 要切换到的数据集名称
+        返回:
+            bool: 切换是否成功
+        """
+        if dataset_name not in self.available_datasets:
+            logger.error(f"数据集 {dataset_name} 不可用。可用数据集: {list(self.available_datasets.keys())}")
+            return False
+        
+        # 切换数据集
+        self.current_dataset = dataset_name
+        
+        # 更新训练器的数据引用
+        if hasattr(self, 'ctx') and hasattr(self.ctx, 'data'):
+            self.ctx.data = self.available_datasets[dataset_name]
+        
+        logger.info(f"成功切换到数据集: {dataset_name}")
+        return True
+    
+    def get_available_datasets(self):
+        """
+        获取所有可用数据集列表
+        返回:
+            list: 可用数据集名称列表
+        """
+        return list(self.available_datasets.keys())
+    
+    def _adjust_batch_size_based_on_memory(self, memory_usage_gb):
+        """
+        根据显存使用情况动态调整批次大小
+        参数:
+            memory_usage_gb: 当前显存使用量（GB）
+        """
+        if not torch.cuda.is_available():
+            return
+        
+        # 获取设备信息
+        if hasattr(self, 'ctx') and hasattr(self.ctx, 'device'):
+            device = self.ctx.device
+            # 检查device是否为cuda
+            is_cuda = hasattr(device, 'type') and device.type == 'cuda' or str(device).startswith('cuda')
+            
+            if is_cuda:
+                # 获取设备索引
+                if isinstance(device, torch.device):
+                    device_idx = device.index if device.index is not None else 0
+                else:
+                    # 尝试从字符串设备名中提取索引
+                    import re
+                    match = re.search(r'cuda:(\d+)', str(device))
+                    device_idx = int(match.group(1)) if match else 0
+                
+                # 获取GPU总显存
+                total_memory = torch.cuda.get_device_properties(device_idx).total_memory / 1024**3  # GB
+                usage_ratio = memory_usage_gb / total_memory
+            else:
+                return
+        else:
+            return
+        
+        # 根据显存使用比例调整批次大小
+        if usage_ratio > self.memory_critical_threshold:
+            # 显存使用率超过临界阈值，大幅减小批次大小
+            new_batch_size = max(1, int(self.current_batch_size * 0.5))
+            logger.warning(f"显存使用过高 ({usage_ratio*100:.1f}%)，将批次大小从 {self.current_batch_size} 减小到 {new_batch_size}")
+            self.current_batch_size = new_batch_size
+        elif usage_ratio > self.memory_warning_threshold:
+            # 显存使用率超过警告阈值，适度减小批次大小
+            new_batch_size = max(1, int(self.current_batch_size * 0.8))
+            if new_batch_size < self.current_batch_size:
+                logger.warning(f"显存使用较高 ({usage_ratio*100:.1f}%)，将批次大小从 {self.current_batch_size} 减小到 {new_batch_size}")
+                self.current_batch_size = new_batch_size
+        elif usage_ratio < 0.5 and self.current_batch_size < self.original_batch_size:
+            # 显存使用充足且批次大小已减小，可以适度增加
+            new_batch_size = min(self.original_batch_size, int(self.current_batch_size * 1.2))
+            if new_batch_size > self.current_batch_size:
+                logger.info(f"显存使用充足 ({usage_ratio*100:.1f}%)，将批次大小从 {self.current_batch_size} 增加到 {new_batch_size}")
+                self.current_batch_size = new_batch_size
+
+    def _hook_on_batch_forward_flop_count(self, ctx):
+        """
+        The monitoring hook to calculate the flops during the fl course
+
+        Note:
+          For customized cases that the forward process is not only \
+          based on ctx.model, please override this function (inheritance \
+          case) or replace this hook (plug-in case)
+
+          The modified attributes and according operations are shown below:
+            ==================================  ===========================
+            Attribute                           Operation
+            ==================================  ===========================
+            ``ctx.monitor``                     Track average flops
+            ==================================  ===========================
+        """
+
+        # The process may occupy a large amount of video memory
+        # if the garbage collection is not triggered in time
+        # when there is plenty of video memory left. Set
+        # `eval.count_flops = False` to avoid this.
+        if not isinstance(ctx.monitor, Monitor):
+            logger.warning(
+                f"The trainer {type(self)} does contain a valid monitor, "
+                f"this may be caused by initializing trainer subclasses "
+                f"without passing a valid monitor instance."
+                f"Please check whether this is you want.")
+            return
+
+        if self.cfg.eval.count_flops and ctx.monitor.flops_per_sample == 0:
+            # calculate the flops_per_sample
+            try:
+                input_ids = ctx.data_batch['input_ids'].to(ctx.device)
+                attention_mask = ctx.data_batch['attention_mask'].to(
+                    ctx.device)
+                from fvcore.nn import FlopCountAnalysis
+                if isinstance(ctx.model, AdapterModel):
+                    flops_one_batch = FlopCountAnalysis(
+                        ctx.model.model,
+                        inputs=(input_ids, attention_mask)).total()
+                else:
+                    flops_one_batch = FlopCountAnalysis(
+                        ctx.model, inputs=(input_ids, attention_mask)).total()
+                ctx.monitor.track_avg_flops(flops_one_batch, ctx.batch_size)
+            except Exception as e:
+                logger.warning("When using count flops functions, torch's "
+                               "garbage collection mechanism may not be "
+                               "timely resulting in OOM, please set "
+                               "`cfg.eval.count_flops` to `False` "
+                               "to avoid error or warning like this.")
+                logger.error(e)
+                # Raise warning at the first failure
+                logger.warning(
+                    "current flop count implementation is for general LLM "
+                    "trainer case: "
+                    "1) ctx.data_batch contains [input_ids, labels, "
+                    "attn_mask]; and 2) the ctx.model takes first two "
+                    "arguments should be and attention_mask. "
+                    "If ctx.model is an adapter model, the model in 2) has "
+                    "been replaced by ctx.model.model. "
+                    "Please check the forward format or implement your own "
+                    "flop_count function")
+                ctx.monitor.flops_per_sample = -1
+
+        # by default, we assume the data has the same input shape,
+        # thus simply multiply the flops to avoid redundant forward
+        ctx.monitor.total_flops += ctx.monitor.flops_per_sample * \
+            ctx.batch_size
+
+
+    def get_model_para(self):
+        # 只返回LoRA参数和分类器参数，并添加拉普拉斯噪声
+        model_para = {}
+        # 从ctx获取model
+        if hasattr(self, 'ctx') and hasattr(self.ctx, 'model'):
+            model = self.ctx.model
+            for name, param in model.state_dict().items():
+                if 'lora_' in name or 'classifier' in name:
+                    param_cpu = param.cpu().detach()
+                    
+                    # 如果启用了隐私保护，添加拉普拉斯噪声
+                    if self.privacy_enabled and self.privacy_mechanism:
+                        # 确保参数是张量格式
+                        if isinstance(param_cpu, np.ndarray):
+                            param_cpu = torch.tensor(param_cpu)
+                        
+                        # 添加噪声
+                        noisy_param = self.privacy_mechanism.add_noise(param_cpu)
+                        # 确保返回torch.Tensor
+                        if isinstance(noisy_param, np.ndarray):
+                            noisy_param = torch.tensor(noisy_param)
+                        model_para[name] = noisy_param
+                        
+                        # 记录噪声应用日志
+                        if np.random.random() < 0.01:  # 1%的概率记录日志，避免日志过多
+                            noise_level = torch.norm(param_cpu - noisy_param).item()
+                            logger.info(f"对参数 {name} 应用拉普拉斯噪声，噪声水平: {noise_level:.6f}")
+                    else:
+                        # 直接返回tensor，不转换为numpy
+                        model_para[name] = param_cpu
+        
+        return model_para
+    
+    def _hook_on_fit_end_privacy(self, ctx):
+        """
+        拟合结束时的隐私保护钩子：添加拉普拉斯噪声
+        """
+        # 清理可能的临时数据，增强隐私保护
+        if hasattr(self, '_temp_data'):
+            delattr(self, '_temp_data')
+        
+        # 确保梯度不会被保留（PyTorch会自动处理，但显式调用更安全）
+        if hasattr(ctx, 'optimizer') and ctx.optimizer:
+            for param_group in ctx.optimizer.param_groups:
+                for param in param_group['params']:
+                    if param.grad is not None:
+                        param.grad.detach_()
+                        param.grad = None
+        
+        # 对模型参数添加拉普拉斯噪声
+        if self.privacy_enabled and self.privacy_mechanism:
+            # 记录添加噪声前的参数范数，用于隐私预算计算
+            l2_sensitivity = 0.0
+            noisy_params_count = 0
+            
+            # 只对LoRA参数添加噪声，保护敏感的本地训练信息
+            for name, param in ctx.model.named_parameters():
+                if 'lora_' in name and param.requires_grad:
+                    # 计算参数敏感度
+                    param_sensitivity = torch.norm(param.data) if torch.norm(param.data) > 0 else 1.0
+                    l2_sensitivity = max(l2_sensitivity, param_sensitivity)
+                    
+                    # 添加拉普拉斯噪声
+                    noise = self.privacy_mechanism(param.data.shape, sensitivity=param_sensitivity)
+                    
+                    # 确保噪声和参数在同一设备上
+                    if noise.device != param.data.device:
+                        noise = noise.to(param.data.device)
+                    
+                    # 添加噪声
+                    param.data = param.data + noise
+                    noisy_params_count += 1
+            
+            logger.info(f"隐私保护：已对 {noisy_params_count} 个LoRA参数添加拉普拉斯噪声，ε={self.laplace_epsilon}")
+        
+        logger.debug("隐私保护清理和噪声添加完成")
+
+    def register_default_hooks_train(self):
+        # 调用父类方法注册默认钩子
+        super(GLUETrainer, self).register_default_hooks_train()
+        
+        # 注册隐私保护钩子
+        if self.privacy_enabled:
+            self.register_hook_in_train(new_hook=self._hook_on_fit_end_privacy,
+                                        trigger="on_fit_end",
+                                        insert_pos=-1)
+    
+    def register_default_hooks_eval(self):
+        # 调用父类方法注册默认钩子
+        super(GLUETrainer, self).register_default_hooks_eval()
+        
+        # 替换默认的正向传播钩子，使用协同推理版本
+        self.register_hook_in_eval(new_hook=self._hook_on_batch_forward_inference,
+                                   trigger="on_batch_forward",
+                                   insert_pos=0)
+    
+    def register_default_hooks_test(self):
+        # 调用父类方法注册默认钩子
+        super(GLUETrainer, self).register_default_hooks_test()
+        
+        # 替换默认的正向传播钩子，使用协同推理版本
+        self.register_hook_in_test(new_hook=self._hook_on_batch_forward_inference,
+                                   trigger="on_batch_forward",
+                                   insert_pos=0)
+    
+    def get_memory_usage_statistics(self):
+        """
+        获取显存使用统计信息
+        返回:
+            dict: 显存使用统计数据
+        """
+        if not self.memory_usage_history:
+            return {}
+        
+        # 计算平均、最大、最小显存使用
+        memory_values = [item['memory_usage_gb'] for item in self.memory_usage_history]
+        batch_sizes = [item['batch_size'] for item in self.memory_usage_history]
+        
+        stats = {
+            'average_memory_gb': sum(memory_values) / len(memory_values),
+            'max_memory_gb': max(memory_values),
+            'min_memory_gb': min(memory_values),
+            'current_batch_size': self.current_batch_size,
+            'original_batch_size': self.original_batch_size,
+            'total_memory_checks': len(self.memory_usage_history),
+            'memory_history': self.memory_usage_history
+        }
+        
+        return stats
+    
+    def reset_batch_size(self):
+        """
+        重置批次大小到原始值
+        """
+        self.current_batch_size = self.original_batch_size
+        logger.info(f"批次大小已重置为原始值: {self.current_batch_size}")
+        return self.current_batch_size
+
+def call_glue_trainer(trainer_type):
+    if trainer_type == 'gluetrainer':
+        trainer_builder = GLUETrainer
+        return trainer_builder
+
+
+register_trainer('gluetrainer', call_glue_trainer)

@@ -1,0 +1,123 @@
+use_gpu: True
+device: 1
+eval_device: 1
+early_stop:
+  patience: 3
+
+# Federate configuration
+federate:
+  freeze_A: False
+  method: 'lora'
+  mode: standalone
+  client_num: 3
+  process_num: 1
+  total_round_num: 100
+  save_to: "LLM.ckpt/llama_gsm8k_3_fedpod-lora.ckpt"
+  save_freq: 600
+  share_local_model: True
+  online_aggr: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+
+
+# Training configuration
+train:
+  local_update_steps: 4
+  batch_or_epoch: batch
+  optimizer:
+    type: AdamW
+    lr: 0.00001
+    weight_decay: 0.01
+  scheduler:
+    type: CosineAnnealingLR
+    T_max: 200
+    eta_min: 0.0000001
+  is_enable_half: True
+
+# Personalization configuration
+personalization: 
+  local_param: []
+  share_non_trainable_para: True
+  upload_lora_A_only: True
+
+# Data configuration
+data:
+  root: data/
+  type: 'gsm8k@llm'
+  splitter: 'iid'
+  splits: [0.8, 0.1, 0.1]
+
+# LLM configuration
+llm:
+  tok_len: 192  # lower token length to reduce activation memory
+  chat:
+    max_len: 384
+  adapter:
+    use: True
+    args: [ { 'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 16, 'lora_dropout': 0.05 } ]
+    base_on_cpu: False
+    train_device: 'cuda:1'
+    dual_lora: True
+    local_adapter_name: 'local'
+    global_adapter_name: 'global'
+  server_b_train:
+    batch_size: 1
+    epochs: 2
+    lr: 1e-6
+    weight_decay: 0.0
+    max_samples: 32
+  gsm8k_eval:
+    collect_predictions_interval: 0
+    accuracy_eval_interval: 0
+    max_eval_samples: 240
+    progress_log_interval: 20
+    generation_max_new_tokens: 96  # reduce generation memory during eval
+    generation_do_sample: False
+    generation_temperature: 0.2
+    generation_top_p: 0.95
+  # Hugging Face related options
+  hf:
+    endpoint: 'https://hf-mirror.com'
+    quantization:
+      load_in_4bit: False
+      load_in_8bit: True
+      compute_dtype: 'float16'
+      quant_type: 'nf4'
+      use_double_quant: True
+
+# Dataloader configuration
+dataloader:
+  batch_size: 1
+  num_steps: 24
+
+# Model configuration
+model:
+  type: '/home/guomengyang/.cache/modelscope/hub/models/LLM-Research/Meta-Llama-3-8B@huggingface_llm'
+  use_lora: True
+  lora_rank: 8
+
+# Gradient configuration
+grad:
+  grad_clip: 0.5
+  grad_accum_count: 2
+
+# Loss function configuration
+criterion:
+  type: CrossEntropyLoss
+
+# Trainer configuration
+trainer:
+  type: llmtrainer
+
+# Evaluation configuration
+eval:
+  freq: 20
+  freq_val: 20
+  metrics: ['accuracy']
+  best_res_update_round_wise_key: val_avg_loss
+  count_flops: False
+
+#fedprox
+fedprox:
+  use: True
+  mu: 0.02

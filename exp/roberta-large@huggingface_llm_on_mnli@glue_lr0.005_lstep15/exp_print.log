@@ -1,0 +1,3231 @@
+2026-09-20 19:59:51,775 (logging:132) INFO: the current machine is at 127.0.1.1
+2026-09-20 19:59:51,776 (logging:134) INFO: the current dir is /home/guomengyang/FedPOD-LoRAmain1
+2026-09-20 19:59:51,776 (logging:135) INFO: the output dir is exp/roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+2026-09-20 20:03:11,726 (utils:249) INFO: [Dirichlet split] Client 0: 130901 samples, label distribution: {0: 49552, 1: 34416, 2: 46933}
+2026-09-20 20:03:11,780 (utils:249) INFO: [Dirichlet split] Client 1: 130902 samples, label distribution: {0: 34019, 1: 50268, 2: 46615}
+2026-09-20 20:03:11,833 (utils:249) INFO: [Dirichlet split] Client 2: 130899 samples, label distribution: {0: 47328, 1: 46216, 2: 37355}
+2026-09-20 20:03:11,833 (utils:252) INFO: [Dirichlet split] Rebalance applied with ratio=0.5
+2026-09-20 20:05:04,100 (cfg_fl_setting:181) WARNING: Users specify both valid sample_client_rate as 1.0 and sample_client_num as 3.
+		We will use the sample_client_rate value to calculate the actual number of participated clients as 3.
+2026-09-20 20:05:04,101 (cfg_fl_setting:181) WARNING: Users specify both valid sample_client_rate as 1.0 and sample_client_num as 3.
+		We will use the sample_client_rate value to calculate the actual number of participated clients as 3.
+2026-09-20 20:05:04,135 (config:243) INFO: the used configs are: 
+adapter:
+  use: False
+aggregator:
+  BFT_args:
+    
+  byzantine_node_num: 0
+  inside_weight: 1.0
+  num_agg_groups: 1
+  num_agg_topk: []
+  outside_weight: 0.0
+  robust_rule: fedavg
+asyn:
+  use: False
+attack:
+  alpha_TV: 0.001
+  alpha_prop_loss: 0
+  attack_method: 
+  attacker_id: -1
+  classifier_PIA: randomforest
+  edge_num: 100
+  edge_path: edge_data/
+  freq: 10
+  info_diff_type: l2
+  inject_round: 0
+  insert_round: 100000
+  label_type: dirty
+  max_ite: 400
+  mean: [0.9637]
+  mia_is_simulate_in: False
+  mia_simulate_in_round: 20
+  pgd_eps: 2
+  pgd_lr: 0.1
+  pgd_poisoning: False
+  poison_ratio: 0.5
+  reconstruct_lr: 0.01
+  reconstruct_optim: Adam
+  scale_para: 1.0
+  scale_poisoning: False
+  self_epoch: 6
+  self_lr: 0.05
+  self_opt: False
+  setting: fix
+  std: [0.1592]
+  target_label_ind: -1
+  trigger_path: trigger/
+  trigger_type: edge
+backend: torch
+cfg_file: 
+check_completeness: False
+criterion:
+  label_smoothing: 0.05
+  type: CrossEntropyLoss
+data:
+  args: []
+  augmentation:
+    delete_prob: 0.1
+    enabled: False
+    methods: ['synonym', 'random_delete', 'random_swap']
+    ratio: 0.5
+    swap_prob: 0.1
+    synonym_prob: 0.1
+  batch_size: 64
+  cSBM_phi: [0.5, 0.5, 0.5]
+  cache_dir: 
+  consistent_label_distribution: True
+  drop_last: False
+  file_path: 
+  hetero_data_name: []
+  hetero_synth_batch_size: 32
+  hetero_synth_feat_dim: 128
+  hetero_synth_prim_weight: 0.5
+  is_debug: False
+  label_list: ['entailment', 'neutral', 'contradiction']
+  loader: 
+  matched: True
+  max_query_len: 128
+  max_seq_len: 384
+  max_tgt_len: 128
+  noise_ratio: 0.0
+  num_contrast: 0
+  num_labels: 3
+  num_of_client_for_data: []
+  num_steps: 30
+  num_workers: 0
+  pre_transform: []
+  quadratic:
+    dim: 1
+    max_curv: 12.5
+    min_curv: 0.02
+  root: data/
+  save_data: False
+  server_holds_all: False
+  share_val_test: False
+  shuffle: True
+  sizes: [10, 5]
+  splits: [0.8, 0.1, 0.1]
+  splitter: lda
+  splitter_args: [{'alpha': 0.5}]
+  subsample: 1.0
+  target_transform: []
+  test_pre_transform: []
+  test_target_transform: []
+  test_transform: []
+  transform: []
+  trunc_stride: 128
+  type: mnli@glue
+  val_pre_transform: []
+  val_target_transform: []
+  val_transform: []
+  walk_length: 2
+dataloader:
+  batch_size: 24
+  drop_last: False
+  eval_batch_size: 256
+  num_steps: 30
+  num_workers: 4
+  pin_memory: True
+  shuffle: True
+  sizes: [10, 5]
+  theta: -1
+  type: base
+  walk_length: 2
+debug:
+  enable: False
+  profile: False
+  verbose: False
+device: 0
+distribute:
+  use: False
+early_stop:
+  delta: 0.0
+  improve_indicator_mode: best
+  patience: 30
+  upper_bound: 1.0
+eval:
+  best_res_update_round_wise_key: val_accuracy
+  count_flops: False
+  freq: 100
+  local_train_eval_interval: 100
+  metrics: ['accuracy']
+  monitoring: []
+  report: ['weighted_avg', 'avg', 'fairness', 'raw']
+  split: ['val']
+eval_device: -1
+expname: roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+expname_tag: 
+feat_engr:
+  num_bins: 5
+  scenario: hfl
+  secure:
+    dp:
+      
+    encrypt:
+      type: dummy
+    key_size: 3072
+    type: encrypt
+  selec_threshold: 0.05
+  selec_woe_binning: quantile
+  type: 
+federate:
+  atc_load_from: 
+  atc_vanilla: False
+  client_idx_for_local_train: 0
+  client_num: 3
+  data_weighted_aggr: False
+  freeze_A: False
+  ignore_weight: False
+  join_in_info: []
+  make_global_eval: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+  merge_test_data: False
+  merge_val_data: False
+  method: lora
+  mode: standalone
+  online_aggr: False
+  process_num: 1
+  resource_info_file: 
+  restore_from: 
+  sample_client_num: 3
+  sample_client_rate: 1.0
+  sampler: uniform
+  save_client_model: True
+  save_freq: -1
+  save_to: glue.ckpt/glue_roberta_large_lora_mnli_target90.ckpt
+  share_local_model: True
+  total_round_num: 500
+  unseen_clients_rate: 0.0
+  use_diff: False
+  use_ss: False
+fedopt:
+  use: False
+fedprox:
+  constrain: B
+  constrain_parts: AB
+  mu: 2.0
+  mu_max_multiplier: 1.0
+  use: True
+fedsageplus:
+  a: 1.0
+  b: 1.0
+  c: 1.0
+  fedgen_epoch: 200
+  gen_hidden: 128
+  hide_portion: 0.5
+  loc_epoch: 1
+  num_pred: 5
+fedswa:
+  use: False
+finetune:
+  batch_or_epoch: epoch
+  before_eval: False
+  epoch_linear: 10
+  freeze_param: 
+  local_param: []
+  local_update_steps: 1
+  lr_linear: 0.005
+  optimizer:
+    lr: 0.1
+    type: SGD
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  simple_tuning: False
+  weight_decay: 0.0
+flitplus:
+  factor_ema: 0.8
+  lambdavat: 0.5
+  tmpFed: 0.5
+  weightReg: 1.0
+gcflplus:
+  EPS_1: 0.05
+  EPS_2: 0.1
+  seq_length: 5
+  standardize: False
+grad:
+  grad_accum_count: 1
+  grad_clip: 1.0
+  grad_clip_type: norm
+hpo:
+  fedex:
+    cutoff: 0.0
+    diff: False
+    eta0: -1.0
+    flatten_ss: True
+    gamma: 0.0
+    pi_lr: 0.01
+    psn: False
+    sched: auto
+    ss: 
+    use: False
+  fts:
+    M: 100
+    M_target: 200
+    allow_load_existing_info: True
+    diff: False
+    fed_bo_max_iter: 50
+    g_var: 1e-06
+    gp_opt_schedule: 1
+    local_bo_epochs: 50
+    local_bo_max_iter: 50
+    ls: 1.0
+    obs_noise: 1e-06
+    ss: 
+    target_clients: []
+    use: False
+    v_kernel: 1.0
+    var: 0.1
+  init_cand_num: 16
+  larger_better: False
+  metric: client_summarized_weighted_avg.val_loss
+  num_workers: 0
+  pbt:
+    max_stage: 5
+    perf_threshold: 0.1
+  pfedhpo:
+    discrete: False
+    ss: 
+    target_fl_total_round: 1000
+    train_anchor: False
+    train_fl: False
+    use: False
+  scheduler: rs
+  sha:
+    budgets: []
+    elim_rate: 3
+    iter: 0
+  ss: 
+  table:
+    eps: 0.1
+    idx: 0
+    num: 27
+  trial_index: 0
+  working_folder: hpo
+llm:
+  adapter:
+    args: [{'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 16, 'lora_dropout': 0.05, 'bias': 'none', 'target_modules': ['query', 'key', 'value']}]
+    base_on_cpu: False
+    dual_lora: True
+    global_adapter_name: global
+    local_adapter_name: local
+    mv_to_cpu: False
+    train_device: auto
+    use: True
+  cache:
+    model: 
+  chat:
+    max_history_len: 10
+    max_len: 100
+  deepspeed:
+    ds_config: 
+    use: False
+  gsm8k_eval:
+    accuracy_eval_interval: 50
+    collect_predictions_interval: 100
+    generation_do_sample: True
+    generation_max_new_tokens: 256
+    generation_temperature: 0.2
+    generation_top_p: 0.95
+    max_eval_samples: 0
+    progress_log_interval: 20
+  hf:
+    endpoint: 
+    quantization:
+      compute_dtype: float16
+      load_in_4bit: False
+      load_in_8bit: False
+      quant_type: nf4
+      use_double_quant: True
+  max_seq_len: 512
+  offsite_tuning:
+    emu_align:
+      data:
+        root: data
+        splits: [0.8, 0.1, 0.1]
+        type: alpaca@llm
+      exit_after_align: False
+      restore_from: 
+      save_to: 
+      train:
+        batch_or_epoch: batch
+        kd_loss_weight: 0.9
+        lm_loss_weight: 0.1
+        local_update_steps: 10
+        optimizer:
+          lr: 0.01
+          type: SGD
+      use: False
+    emu_l: 1
+    emu_r: 10
+    eval_type: emu
+    kwargs: [{}]
+    strategy: drop_layer
+    use: False
+  retry_on_nan_loss: False
+  server_b_train:
+    batch_size: 64
+    data_type: 
+    enabled: True
+    epochs: 1
+    lr: 0.0005
+    matched: True
+    max_samples: 300
+    min_lr: 5e-06
+    num_workers: 4
+    pin_memory: True
+    proximal_mu: 0.5
+    weight_decay: 0.05
+  tok_len: 256
+model:
+  contrast_temp: 1.0
+  contrast_topk: 100
+  downstream_tasks: []
+  dropout: 0.5
+  embed_size: 8
+  freeze_base: True
+  gamma: 0
+  graph_pooling: mean
+  hidden: 256
+  in_channels: 0
+  init_global_lora_zero: True
+  input_shape: ()
+  label_smoothing: 0.05
+  lambda_: 0.1
+  layer: 2
+  length_penalty: 2.0
+  lora_rank: 4
+  max_answer_len: 30
+  max_length: 200
+  max_tree_depth: 3
+  min_length: 1
+  model_num_per_trainer: 1
+  model_type: google/bert_uncased_L-2_H-128_A-2
+  n_best_size: 20
+  no_repeat_ngram_size: 3
+  null_score_diff_threshold: 0.0
+  num_beams: 5
+  num_item: 0
+  num_labels: 1
+  num_of_trees: 10
+  num_user: 0
+  out_channels: 1
+  pretrain_tasks: []
+  stage: 
+  task: node
+  type: FacebookAI/roberta-large@huggingface_llm
+  use_bias: True
+  use_contrastive_loss: False
+  use_lora: True
+monitor:
+  wandb:
+    client_train_info: True
+    entity: None
+    project: fedpod-lora-mnli
+    use: False
+nbafl:
+  use: False
+outdir: exp/roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+personalization:
+  K: 5
+  beta: 1.0
+  epoch_feature: 1
+  epoch_linear: 2
+  local_param: []
+  local_update_steps: 15
+  lr: 0.005
+  lr_feature: 0.1
+  lr_linear: 0.1
+  regular_weight: 0.1
+  share_non_trainable_para: False
+  upload_lora_A_only: False
+  weight_decay: 0.0
+print_decimal_digits: 6
+quantization:
+  method: none
+  nbits: 8
+regularizer:
+  mu: 0.0
+  type: 
+seed: 337555
+sgdmf:
+  use: False
+train:
+  batch_or_epoch: batch
+  data_para_dids: []
+  grad_accum_steps: 1
+  is_enable_half: False
+  local_update_steps: 15
+  optimizer:
+    betas: [0.9, 0.999]
+    eps: 1e-08
+    lr: 0.005
+    type: AdamW
+    weight_decay: 0.01
+  scheduler:
+    T_max: 7500
+    eta_min: 5e-06
+    type: CosineAnnealingLR
+    warmup_ratio: 0.2
+    warmup_steps: 0
+  use_bf16: False
+  vera:
+    lr_c: 0.01
+trainer:
+  disp_freq: 50
+  local_entropy:
+    alpha: 0.75
+    eps: 0.0001
+    gamma: 0.03
+    inc_factor: 1.0
+  log_freq: 20
+  sam:
+    adaptive: False
+    eta: 0.0
+    rho: 1.0
+  save_freq: 500
+  task_type: classification
+  type: gluetrainer
+  val_freq: 100000000
+use_gpu: True
+verbose: 1
+vertical:
+  use: False
+wandb:
+  use: False
+2026-09-20 20:05:04,172 (fed_runner:674) INFO: _setup_server 开始设置服务器 (FedRunner)
+2026-09-20 20:05:04,172 (fed_runner:677) INFO: 使用独立模式设置服务器
+2026-09-20 20:05:04,172 (model_builder:137) WARNING: The input shape is None. Please specify the `data.input_shape`(a tuple) or give the representative data to `get_model` if necessary
+2026-09-20 20:05:07,989 (adapter_builder:95) INFO: Custom LoRA initialization: local adapter=local, dual_lora=True
+2026-09-20 20:05:08,060 (fed_runner:683) INFO: 服务器使用自身数据初始化模型
+2026-09-20 20:05:08,060 (fed_runner:708) INFO: 开始为服务器分配GPU设备...
+2026-09-20 20:05:08,060 (fed_runner:721) INFO: 使用配置中的 device: 0，选择: cuda:0
+2026-09-20 20:05:08,061 (fed_runner:744) INFO: 服务器设备检查通过: cuda:0 是有效的GPU设备
+2026-09-20 20:05:08,063 (cfg_fl_setting:181) WARNING: Users specify both valid sample_client_rate as 1.0 and sample_client_num as 3.
+		We will use the sample_client_rate value to calculate the actual number of participated clients as 3.
+2026-09-20 20:05:08,096 (config:243) INFO: the used configs are: 
+adapter:
+  use: False
+aggregator:
+  BFT_args:
+    
+  byzantine_node_num: 0
+  inside_weight: 1.0
+  num_agg_groups: 1
+  num_agg_topk: []
+  outside_weight: 0.0
+  robust_rule: fedavg
+asyn:
+  use: False
+attack:
+  alpha_TV: 0.001
+  alpha_prop_loss: 0
+  attack_method: 
+  attacker_id: -1
+  classifier_PIA: randomforest
+  edge_num: 100
+  edge_path: edge_data/
+  freq: 10
+  info_diff_type: l2
+  inject_round: 0
+  insert_round: 100000
+  label_type: dirty
+  max_ite: 400
+  mean: [0.9637]
+  mia_is_simulate_in: False
+  mia_simulate_in_round: 20
+  pgd_eps: 2
+  pgd_lr: 0.1
+  pgd_poisoning: False
+  poison_ratio: 0.5
+  reconstruct_lr: 0.01
+  reconstruct_optim: Adam
+  scale_para: 1.0
+  scale_poisoning: False
+  self_epoch: 6
+  self_lr: 0.05
+  self_opt: False
+  setting: fix
+  std: [0.1592]
+  target_label_ind: -1
+  trigger_path: trigger/
+  trigger_type: edge
+backend: torch
+cfg_file: 
+check_completeness: False
+criterion:
+  label_smoothing: 0.05
+  type: CrossEntropyLoss
+data:
+  args: []
+  augmentation:
+    delete_prob: 0.1
+    enabled: False
+    methods: ['synonym', 'random_delete', 'random_swap']
+    ratio: 0.5
+    swap_prob: 0.1
+    synonym_prob: 0.1
+  batch_size: 64
+  cSBM_phi: [0.5, 0.5, 0.5]
+  cache_dir: 
+  consistent_label_distribution: True
+  drop_last: False
+  file_path: 
+  hetero_data_name: []
+  hetero_synth_batch_size: 32
+  hetero_synth_feat_dim: 128
+  hetero_synth_prim_weight: 0.5
+  is_debug: False
+  label_list: ['entailment', 'neutral', 'contradiction']
+  loader: 
+  matched: True
+  max_query_len: 128
+  max_seq_len: 384
+  max_tgt_len: 128
+  noise_ratio: 0.0
+  num_contrast: 0
+  num_labels: 3
+  num_of_client_for_data: []
+  num_steps: 30
+  num_workers: 0
+  pre_transform: []
+  quadratic:
+    dim: 1
+    max_curv: 12.5
+    min_curv: 0.02
+  root: data/
+  save_data: False
+  server_holds_all: False
+  share_val_test: False
+  shuffle: True
+  sizes: [10, 5]
+  splits: [0.8, 0.1, 0.1]
+  splitter: lda
+  splitter_args: [{'alpha': 0.5}]
+  subsample: 1.0
+  target_transform: []
+  test_pre_transform: []
+  test_target_transform: []
+  test_transform: []
+  transform: []
+  trunc_stride: 128
+  type: mnli@glue
+  val_pre_transform: []
+  val_target_transform: []
+  val_transform: []
+  walk_length: 2
+dataloader:
+  batch_size: 24
+  drop_last: False
+  eval_batch_size: 256
+  num_steps: 30
+  num_workers: 4
+  pin_memory: True
+  shuffle: True
+  sizes: [10, 5]
+  theta: -1
+  type: base
+  walk_length: 2
+debug:
+  enable: False
+  profile: False
+  verbose: False
+device: 0
+distribute:
+  use: False
+early_stop:
+  delta: 0.0
+  improve_indicator_mode: best
+  patience: 30
+  upper_bound: 1.0
+eval:
+  best_res_update_round_wise_key: val_accuracy
+  count_flops: False
+  freq: 100
+  local_train_eval_interval: 100
+  metrics: ['accuracy']
+  monitoring: []
+  report: ['weighted_avg', 'avg', 'fairness', 'raw']
+  split: ['val']
+eval_device: -1
+expname: roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+expname_tag: 
+feat_engr:
+  num_bins: 5
+  scenario: hfl
+  secure:
+    dp:
+      
+    encrypt:
+      type: dummy
+    key_size: 3072
+    type: encrypt
+  selec_threshold: 0.05
+  selec_woe_binning: quantile
+  type: 
+federate:
+  atc_load_from: 
+  atc_vanilla: False
+  client_idx_for_local_train: 0
+  client_num: 3
+  data_weighted_aggr: False
+  freeze_A: False
+  ignore_weight: False
+  join_in_info: []
+  make_global_eval: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+  merge_test_data: False
+  merge_val_data: False
+  method: lora
+  mode: standalone
+  online_aggr: False
+  process_num: 1
+  resource_info_file: 
+  restore_from: 
+  sample_client_num: 3
+  sample_client_rate: 1.0
+  sampler: uniform
+  save_client_model: True
+  save_freq: -1
+  save_to: glue.ckpt/glue_roberta_large_lora_mnli_target90.ckpt
+  share_local_model: True
+  total_round_num: 500
+  unseen_clients_rate: 0.0
+  use_diff: False
+  use_ss: False
+fedopt:
+  use: False
+fedprox:
+  constrain: B
+  constrain_parts: AB
+  mu: 2.0
+  mu_max_multiplier: 1.0
+  use: True
+fedsageplus:
+  a: 1.0
+  b: 1.0
+  c: 1.0
+  fedgen_epoch: 200
+  gen_hidden: 128
+  hide_portion: 0.5
+  loc_epoch: 1
+  num_pred: 5
+fedswa:
+  use: False
+finetune:
+  batch_or_epoch: epoch
+  before_eval: False
+  epoch_linear: 10
+  freeze_param: 
+  local_param: []
+  local_update_steps: 1
+  lr_linear: 0.005
+  optimizer:
+    lr: 0.1
+    type: SGD
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  simple_tuning: False
+  weight_decay: 0.0
+flitplus:
+  factor_ema: 0.8
+  lambdavat: 0.5
+  tmpFed: 0.5
+  weightReg: 1.0
+gcflplus:
+  EPS_1: 0.05
+  EPS_2: 0.1
+  seq_length: 5
+  standardize: False
+grad:
+  grad_accum_count: 1
+  grad_clip: 1.0
+  grad_clip_type: norm
+hpo:
+  fedex:
+    cutoff: 0.0
+    diff: False
+    eta0: -1.0
+    flatten_ss: True
+    gamma: 0.0
+    pi_lr: 0.01
+    psn: False
+    sched: auto
+    ss: 
+    use: False
+  fts:
+    M: 100
+    M_target: 200
+    allow_load_existing_info: True
+    diff: False
+    fed_bo_max_iter: 50
+    g_var: 1e-06
+    gp_opt_schedule: 1
+    local_bo_epochs: 50
+    local_bo_max_iter: 50
+    ls: 1.0
+    obs_noise: 1e-06
+    ss: 
+    target_clients: []
+    use: False
+    v_kernel: 1.0
+    var: 0.1
+  init_cand_num: 16
+  larger_better: False
+  metric: client_summarized_weighted_avg.val_loss
+  num_workers: 0
+  pbt:
+    max_stage: 5
+    perf_threshold: 0.1
+  pfedhpo:
+    discrete: False
+    ss: 
+    target_fl_total_round: 1000
+    train_anchor: False
+    train_fl: False
+    use: False
+  scheduler: rs
+  sha:
+    budgets: []
+    elim_rate: 3
+    iter: 0
+  ss: 
+  table:
+    eps: 0.1
+    idx: 0
+    num: 27
+  trial_index: 0
+  working_folder: hpo
+llm:
+  adapter:
+    args: [{'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 16, 'lora_dropout': 0.05, 'bias': 'none', 'target_modules': ['query', 'key', 'value']}]
+    base_on_cpu: False
+    dual_lora: True
+    global_adapter_name: global
+    local_adapter_name: local
+    mv_to_cpu: False
+    train_device: auto
+    use: True
+  cache:
+    model: 
+  chat:
+    max_history_len: 10
+    max_len: 100
+  deepspeed:
+    ds_config: 
+    use: False
+  gsm8k_eval:
+    accuracy_eval_interval: 50
+    collect_predictions_interval: 100
+    generation_do_sample: True
+    generation_max_new_tokens: 256
+    generation_temperature: 0.2
+    generation_top_p: 0.95
+    max_eval_samples: 0
+    progress_log_interval: 20
+  hf:
+    endpoint: 
+    quantization:
+      compute_dtype: float16
+      load_in_4bit: False
+      load_in_8bit: False
+      quant_type: nf4
+      use_double_quant: True
+  max_seq_len: 512
+  offsite_tuning:
+    emu_align:
+      data:
+        root: data
+        splits: [0.8, 0.1, 0.1]
+        type: alpaca@llm
+      exit_after_align: False
+      restore_from: 
+      save_to: 
+      train:
+        batch_or_epoch: batch
+        kd_loss_weight: 0.9
+        lm_loss_weight: 0.1
+        local_update_steps: 10
+        optimizer:
+          lr: 0.01
+          type: SGD
+      use: False
+    emu_l: 1
+    emu_r: 10
+    eval_type: emu
+    kwargs: [{}]
+    strategy: drop_layer
+    use: False
+  retry_on_nan_loss: False
+  server_b_train:
+    batch_size: 64
+    data_type: 
+    enabled: True
+    epochs: 1
+    lr: 0.0005
+    matched: True
+    max_samples: 300
+    min_lr: 5e-06
+    num_workers: 4
+    pin_memory: True
+    proximal_mu: 0.5
+    weight_decay: 0.05
+  tok_len: 256
+model:
+  contrast_temp: 1.0
+  contrast_topk: 100
+  downstream_tasks: []
+  dropout: 0.5
+  embed_size: 8
+  freeze_base: True
+  gamma: 0
+  graph_pooling: mean
+  hidden: 256
+  in_channels: 0
+  init_global_lora_zero: True
+  input_shape: ()
+  label_smoothing: 0.05
+  lambda_: 0.1
+  layer: 2
+  length_penalty: 2.0
+  lora_rank: 4
+  max_answer_len: 30
+  max_length: 200
+  max_tree_depth: 3
+  min_length: 1
+  model_num_per_trainer: 1
+  model_type: google/bert_uncased_L-2_H-128_A-2
+  n_best_size: 20
+  no_repeat_ngram_size: 3
+  null_score_diff_threshold: 0.0
+  num_beams: 5
+  num_item: 0
+  num_labels: 1
+  num_of_trees: 10
+  num_user: 0
+  out_channels: 1
+  pretrain_tasks: []
+  stage: 
+  task: node
+  type: FacebookAI/roberta-large@huggingface_llm
+  use_bias: True
+  use_contrastive_loss: False
+  use_lora: True
+monitor:
+  wandb:
+    client_train_info: True
+    entity: None
+    project: fedpod-lora-mnli
+    use: False
+nbafl:
+  use: False
+outdir: exp/roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+personalization:
+  K: 5
+  beta: 1.0
+  epoch_feature: 1
+  epoch_linear: 2
+  local_param: []
+  local_update_steps: 15
+  lr: 0.005
+  lr_feature: 0.1
+  lr_linear: 0.1
+  regular_weight: 0.1
+  share_non_trainable_para: False
+  upload_lora_A_only: False
+  weight_decay: 0.0
+print_decimal_digits: 6
+quantization:
+  method: none
+  nbits: 8
+regularizer:
+  mu: 0.0
+  type: 
+seed: 337555
+sgdmf:
+  use: False
+train:
+  batch_or_epoch: batch
+  data_para_dids: []
+  grad_accum_steps: 1
+  is_enable_half: False
+  local_update_steps: 15
+  optimizer:
+    betas: [0.9, 0.999]
+    eps: 1e-08
+    lr: 0.005
+    type: AdamW
+    weight_decay: 0.01
+  scheduler:
+    T_max: 7500
+    eta_min: 5e-06
+    type: CosineAnnealingLR
+    warmup_ratio: 0.2
+    warmup_steps: 0
+  use_bf16: False
+  vera:
+    lr_c: 0.01
+trainer:
+  disp_freq: 50
+  local_entropy:
+    alpha: 0.75
+    eps: 0.0001
+    gamma: 0.03
+    inc_factor: 1.0
+  log_freq: 20
+  sam:
+    adaptive: False
+    eta: 0.0
+    rho: 1.0
+  save_freq: 500
+  task_type: classification
+  type: gluetrainer
+  val_freq: 100000000
+use_gpu: True
+verbose: 1
+vertical:
+  use: False
+wandb:
+  use: False
+2026-09-20 20:05:08,099 (fed_runner:752) INFO: 已强制设置服务器配置使用GPU
+2026-09-20 20:05:08,099 (fed_runner:755) INFO: 服务器将使用设备: cuda:0，配置中的device参数: 0
+2026-09-20 20:05:08,099 (fed_runner:758) INFO: 使用设备 cuda:0 初始化服务器
+2026-09-20 20:05:08,513 (fed_runner:788) INFO: 服务器设置完成，使用设备: cuda:0
+2026-09-20 20:05:08,529 (cfg_fl_setting:181) WARNING: Users specify both valid sample_client_rate as 1.0 and sample_client_num as 3.
+		We will use the sample_client_rate value to calculate the actual number of participated clients as 3.
+2026-09-20 20:05:08,561 (config:243) INFO: the used configs are: 
+adapter:
+  use: False
+aggregator:
+  BFT_args:
+    
+  byzantine_node_num: 0
+  inside_weight: 1.0
+  num_agg_groups: 1
+  num_agg_topk: []
+  outside_weight: 0.0
+  robust_rule: fedavg
+asyn:
+  use: False
+attack:
+  alpha_TV: 0.001
+  alpha_prop_loss: 0
+  attack_method: 
+  attacker_id: -1
+  classifier_PIA: randomforest
+  edge_num: 100
+  edge_path: edge_data/
+  freq: 10
+  info_diff_type: l2
+  inject_round: 0
+  insert_round: 100000
+  label_type: dirty
+  max_ite: 400
+  mean: [0.9637]
+  mia_is_simulate_in: False
+  mia_simulate_in_round: 20
+  pgd_eps: 2
+  pgd_lr: 0.1
+  pgd_poisoning: False
+  poison_ratio: 0.5
+  reconstruct_lr: 0.01
+  reconstruct_optim: Adam
+  scale_para: 1.0
+  scale_poisoning: False
+  self_epoch: 6
+  self_lr: 0.05
+  self_opt: False
+  setting: fix
+  std: [0.1592]
+  target_label_ind: -1
+  trigger_path: trigger/
+  trigger_type: edge
+backend: torch
+cfg_file: 
+check_completeness: False
+criterion:
+  label_smoothing: 0.05
+  type: CrossEntropyLoss
+data:
+  args: []
+  augmentation:
+    delete_prob: 0.1
+    enabled: False
+    methods: ['synonym', 'random_delete', 'random_swap']
+    ratio: 0.5
+    swap_prob: 0.1
+    synonym_prob: 0.1
+  batch_size: 64
+  cSBM_phi: [0.5, 0.5, 0.5]
+  cache_dir: 
+  consistent_label_distribution: True
+  drop_last: False
+  file_path: 
+  hetero_data_name: []
+  hetero_synth_batch_size: 32
+  hetero_synth_feat_dim: 128
+  hetero_synth_prim_weight: 0.5
+  is_debug: False
+  label_list: ['entailment', 'neutral', 'contradiction']
+  loader: 
+  matched: True
+  max_query_len: 128
+  max_seq_len: 384
+  max_tgt_len: 128
+  noise_ratio: 0.0
+  num_contrast: 0
+  num_labels: 3
+  num_of_client_for_data: []
+  num_steps: 30
+  num_workers: 0
+  pre_transform: []
+  quadratic:
+    dim: 1
+    max_curv: 12.5
+    min_curv: 0.02
+  root: data/
+  save_data: False
+  server_holds_all: False
+  share_val_test: False
+  shuffle: True
+  sizes: [10, 5]
+  splits: [0.8, 0.1, 0.1]
+  splitter: lda
+  splitter_args: [{'alpha': 0.5}]
+  subsample: 1.0
+  target_transform: []
+  test_pre_transform: []
+  test_target_transform: []
+  test_transform: []
+  transform: []
+  trunc_stride: 128
+  type: mnli@glue
+  val_pre_transform: []
+  val_target_transform: []
+  val_transform: []
+  walk_length: 2
+dataloader:
+  batch_size: 24
+  drop_last: False
+  eval_batch_size: 256
+  num_steps: 30
+  num_workers: 4
+  pin_memory: True
+  shuffle: True
+  sizes: [10, 5]
+  theta: -1
+  type: base
+  walk_length: 2
+debug:
+  enable: False
+  profile: False
+  verbose: False
+device: 0
+distribute:
+  use: False
+early_stop:
+  delta: 0.0
+  improve_indicator_mode: best
+  patience: 30
+  upper_bound: 1.0
+eval:
+  best_res_update_round_wise_key: val_accuracy
+  count_flops: False
+  freq: 100
+  local_train_eval_interval: 100
+  metrics: ['accuracy']
+  monitoring: []
+  report: ['weighted_avg', 'avg', 'fairness', 'raw']
+  split: ['val']
+eval_device: -1
+expname: roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+expname_tag: 
+feat_engr:
+  num_bins: 5
+  scenario: hfl
+  secure:
+    dp:
+      
+    encrypt:
+      type: dummy
+    key_size: 3072
+    type: encrypt
+  selec_threshold: 0.05
+  selec_woe_binning: quantile
+  type: 
+federate:
+  atc_load_from: 
+  atc_vanilla: False
+  client_idx_for_local_train: 0
+  client_num: 3
+  data_weighted_aggr: False
+  freeze_A: False
+  ignore_weight: False
+  join_in_info: []
+  make_global_eval: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+  merge_test_data: False
+  merge_val_data: False
+  method: lora
+  mode: standalone
+  online_aggr: False
+  process_num: 1
+  resource_info_file: 
+  restore_from: 
+  sample_client_num: 3
+  sample_client_rate: 1.0
+  sampler: uniform
+  save_client_model: True
+  save_freq: -1
+  save_to: glue.ckpt/glue_roberta_large_lora_mnli_target90.ckpt
+  share_local_model: True
+  total_round_num: 500
+  unseen_clients_rate: 0.0
+  use_diff: False
+  use_ss: False
+fedopt:
+  use: False
+fedprox:
+  constrain: B
+  constrain_parts: AB
+  mu: 2.0
+  mu_max_multiplier: 1.0
+  use: True
+fedsageplus:
+  a: 1.0
+  b: 1.0
+  c: 1.0
+  fedgen_epoch: 200
+  gen_hidden: 128
+  hide_portion: 0.5
+  loc_epoch: 1
+  num_pred: 5
+fedswa:
+  use: False
+finetune:
+  batch_or_epoch: epoch
+  before_eval: False
+  epoch_linear: 10
+  freeze_param: 
+  local_param: []
+  local_update_steps: 1
+  lr_linear: 0.005
+  optimizer:
+    lr: 0.1
+    type: SGD
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  simple_tuning: False
+  weight_decay: 0.0
+flitplus:
+  factor_ema: 0.8
+  lambdavat: 0.5
+  tmpFed: 0.5
+  weightReg: 1.0
+gcflplus:
+  EPS_1: 0.05
+  EPS_2: 0.1
+  seq_length: 5
+  standardize: False
+grad:
+  grad_accum_count: 1
+  grad_clip: 1.0
+  grad_clip_type: norm
+hpo:
+  fedex:
+    cutoff: 0.0
+    diff: False
+    eta0: -1.0
+    flatten_ss: True
+    gamma: 0.0
+    pi_lr: 0.01
+    psn: False
+    sched: auto
+    ss: 
+    use: False
+  fts:
+    M: 100
+    M_target: 200
+    allow_load_existing_info: True
+    diff: False
+    fed_bo_max_iter: 50
+    g_var: 1e-06
+    gp_opt_schedule: 1
+    local_bo_epochs: 50
+    local_bo_max_iter: 50
+    ls: 1.0
+    obs_noise: 1e-06
+    ss: 
+    target_clients: []
+    use: False
+    v_kernel: 1.0
+    var: 0.1
+  init_cand_num: 16
+  larger_better: False
+  metric: client_summarized_weighted_avg.val_loss
+  num_workers: 0
+  pbt:
+    max_stage: 5
+    perf_threshold: 0.1
+  pfedhpo:
+    discrete: False
+    ss: 
+    target_fl_total_round: 1000
+    train_anchor: False
+    train_fl: False
+    use: False
+  scheduler: rs
+  sha:
+    budgets: []
+    elim_rate: 3
+    iter: 0
+  ss: 
+  table:
+    eps: 0.1
+    idx: 0
+    num: 27
+  trial_index: 0
+  working_folder: hpo
+llm:
+  adapter:
+    args: [{'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 16, 'lora_dropout': 0.05, 'bias': 'none', 'target_modules': ['query', 'key', 'value']}]
+    base_on_cpu: False
+    dual_lora: True
+    global_adapter_name: global
+    local_adapter_name: local
+    mv_to_cpu: False
+    train_device: auto
+    use: True
+  cache:
+    model: 
+  chat:
+    max_history_len: 10
+    max_len: 100
+  deepspeed:
+    ds_config: 
+    use: False
+  gsm8k_eval:
+    accuracy_eval_interval: 50
+    collect_predictions_interval: 100
+    generation_do_sample: True
+    generation_max_new_tokens: 256
+    generation_temperature: 0.2
+    generation_top_p: 0.95
+    max_eval_samples: 0
+    progress_log_interval: 20
+  hf:
+    endpoint: 
+    quantization:
+      compute_dtype: float16
+      load_in_4bit: False
+      load_in_8bit: False
+      quant_type: nf4
+      use_double_quant: True
+  max_seq_len: 512
+  offsite_tuning:
+    emu_align:
+      data:
+        root: data
+        splits: [0.8, 0.1, 0.1]
+        type: alpaca@llm
+      exit_after_align: False
+      restore_from: 
+      save_to: 
+      train:
+        batch_or_epoch: batch
+        kd_loss_weight: 0.9
+        lm_loss_weight: 0.1
+        local_update_steps: 10
+        optimizer:
+          lr: 0.01
+          type: SGD
+      use: False
+    emu_l: 1
+    emu_r: 10
+    eval_type: emu
+    kwargs: [{}]
+    strategy: drop_layer
+    use: False
+  retry_on_nan_loss: False
+  server_b_train:
+    batch_size: 64
+    data_type: 
+    enabled: True
+    epochs: 1
+    lr: 0.0005
+    matched: True
+    max_samples: 300
+    min_lr: 5e-06
+    num_workers: 4
+    pin_memory: True
+    proximal_mu: 0.5
+    weight_decay: 0.05
+  tok_len: 256
+model:
+  contrast_temp: 1.0
+  contrast_topk: 100
+  downstream_tasks: []
+  dropout: 0.5
+  embed_size: 8
+  freeze_base: True
+  gamma: 0
+  graph_pooling: mean
+  hidden: 256
+  in_channels: 0
+  init_global_lora_zero: True
+  input_shape: ()
+  label_smoothing: 0.05
+  lambda_: 0.1
+  layer: 2
+  length_penalty: 2.0
+  lora_rank: 4
+  max_answer_len: 30
+  max_length: 200
+  max_tree_depth: 3
+  min_length: 1
+  model_num_per_trainer: 1
+  model_type: google/bert_uncased_L-2_H-128_A-2
+  n_best_size: 20
+  no_repeat_ngram_size: 3
+  null_score_diff_threshold: 0.0
+  num_beams: 5
+  num_item: 0
+  num_labels: 1
+  num_of_trees: 10
+  num_user: 0
+  out_channels: 1
+  pretrain_tasks: []
+  stage: 
+  task: node
+  type: FacebookAI/roberta-large@huggingface_llm
+  use_bias: True
+  use_contrastive_loss: False
+  use_lora: True
+monitor:
+  wandb:
+    client_train_info: True
+    entity: None
+    project: fedpod-lora-mnli
+    use: False
+nbafl:
+  use: False
+outdir: exp/roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+personalization:
+  K: 5
+  beta: 1.0
+  epoch_feature: 1
+  epoch_linear: 2
+  local_param: []
+  local_update_steps: 15
+  lr: 0.005
+  lr_feature: 0.1
+  lr_linear: 0.1
+  regular_weight: 0.1
+  share_non_trainable_para: False
+  upload_lora_A_only: False
+  weight_decay: 0.0
+print_decimal_digits: 6
+quantization:
+  method: none
+  nbits: 8
+regularizer:
+  mu: 2.0
+  type: proximal_regularizer
+seed: 337555
+sgdmf:
+  use: False
+train:
+  batch_or_epoch: batch
+  data_para_dids: []
+  grad_accum_steps: 1
+  is_enable_half: False
+  local_update_steps: 15
+  optimizer:
+    betas: [0.9, 0.999]
+    eps: 1e-08
+    lr: 0.005
+    type: AdamW
+    weight_decay: 0.01
+  scheduler:
+    T_max: 7500
+    eta_min: 5e-06
+    type: CosineAnnealingLR
+    warmup_ratio: 0.2
+    warmup_steps: 0
+  use_bf16: False
+  vera:
+    lr_c: 0.01
+trainer:
+  disp_freq: 50
+  local_entropy:
+    alpha: 0.75
+    eps: 0.0001
+    gamma: 0.03
+    inc_factor: 1.0
+  log_freq: 20
+  sam:
+    adaptive: False
+    eta: 0.0
+    rho: 1.0
+  save_freq: 500
+  task_type: classification
+  type: gluetrainer
+  val_freq: 100000000
+use_gpu: True
+verbose: 1
+vertical:
+  use: False
+wandb:
+  use: False
+2026-09-20 20:05:08,567 (fed_runner:874) INFO: Client 1 has been set up ... 
+2026-09-20 20:05:08,572 (cfg_fl_setting:181) WARNING: Users specify both valid sample_client_rate as 1.0 and sample_client_num as 3.
+		We will use the sample_client_rate value to calculate the actual number of participated clients as 3.
+2026-09-20 20:05:08,603 (config:243) INFO: the used configs are: 
+adapter:
+  use: False
+aggregator:
+  BFT_args:
+    
+  byzantine_node_num: 0
+  inside_weight: 1.0
+  num_agg_groups: 1
+  num_agg_topk: []
+  outside_weight: 0.0
+  robust_rule: fedavg
+asyn:
+  use: False
+attack:
+  alpha_TV: 0.001
+  alpha_prop_loss: 0
+  attack_method: 
+  attacker_id: -1
+  classifier_PIA: randomforest
+  edge_num: 100
+  edge_path: edge_data/
+  freq: 10
+  info_diff_type: l2
+  inject_round: 0
+  insert_round: 100000
+  label_type: dirty
+  max_ite: 400
+  mean: [0.9637]
+  mia_is_simulate_in: False
+  mia_simulate_in_round: 20
+  pgd_eps: 2
+  pgd_lr: 0.1
+  pgd_poisoning: False
+  poison_ratio: 0.5
+  reconstruct_lr: 0.01
+  reconstruct_optim: Adam
+  scale_para: 1.0
+  scale_poisoning: False
+  self_epoch: 6
+  self_lr: 0.05
+  self_opt: False
+  setting: fix
+  std: [0.1592]
+  target_label_ind: -1
+  trigger_path: trigger/
+  trigger_type: edge
+backend: torch
+cfg_file: 
+check_completeness: False
+criterion:
+  label_smoothing: 0.05
+  type: CrossEntropyLoss
+data:
+  args: []
+  augmentation:
+    delete_prob: 0.1
+    enabled: False
+    methods: ['synonym', 'random_delete', 'random_swap']
+    ratio: 0.5
+    swap_prob: 0.1
+    synonym_prob: 0.1
+  batch_size: 64
+  cSBM_phi: [0.5, 0.5, 0.5]
+  cache_dir: 
+  consistent_label_distribution: True
+  drop_last: False
+  file_path: 
+  hetero_data_name: []
+  hetero_synth_batch_size: 32
+  hetero_synth_feat_dim: 128
+  hetero_synth_prim_weight: 0.5
+  is_debug: False
+  label_list: ['entailment', 'neutral', 'contradiction']
+  loader: 
+  matched: True
+  max_query_len: 128
+  max_seq_len: 384
+  max_tgt_len: 128
+  noise_ratio: 0.0
+  num_contrast: 0
+  num_labels: 3
+  num_of_client_for_data: []
+  num_steps: 30
+  num_workers: 0
+  pre_transform: []
+  quadratic:
+    dim: 1
+    max_curv: 12.5
+    min_curv: 0.02
+  root: data/
+  save_data: False
+  server_holds_all: False
+  share_val_test: False
+  shuffle: True
+  sizes: [10, 5]
+  splits: [0.8, 0.1, 0.1]
+  splitter: lda
+  splitter_args: [{'alpha': 0.5}]
+  subsample: 1.0
+  target_transform: []
+  test_pre_transform: []
+  test_target_transform: []
+  test_transform: []
+  transform: []
+  trunc_stride: 128
+  type: mnli@glue
+  val_pre_transform: []
+  val_target_transform: []
+  val_transform: []
+  walk_length: 2
+dataloader:
+  batch_size: 24
+  drop_last: False
+  eval_batch_size: 256
+  num_steps: 30
+  num_workers: 4
+  pin_memory: True
+  shuffle: True
+  sizes: [10, 5]
+  theta: -1
+  type: base
+  walk_length: 2
+debug:
+  enable: False
+  profile: False
+  verbose: False
+device: 0
+distribute:
+  use: False
+early_stop:
+  delta: 0.0
+  improve_indicator_mode: best
+  patience: 30
+  upper_bound: 1.0
+eval:
+  best_res_update_round_wise_key: val_accuracy
+  count_flops: False
+  freq: 100
+  local_train_eval_interval: 100
+  metrics: ['accuracy']
+  monitoring: []
+  report: ['weighted_avg', 'avg', 'fairness', 'raw']
+  split: ['val']
+eval_device: -1
+expname: roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+expname_tag: 
+feat_engr:
+  num_bins: 5
+  scenario: hfl
+  secure:
+    dp:
+      
+    encrypt:
+      type: dummy
+    key_size: 3072
+    type: encrypt
+  selec_threshold: 0.05
+  selec_woe_binning: quantile
+  type: 
+federate:
+  atc_load_from: 
+  atc_vanilla: False
+  client_idx_for_local_train: 0
+  client_num: 3
+  data_weighted_aggr: False
+  freeze_A: False
+  ignore_weight: False
+  join_in_info: []
+  make_global_eval: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+  merge_test_data: False
+  merge_val_data: False
+  method: lora
+  mode: standalone
+  online_aggr: False
+  process_num: 1
+  resource_info_file: 
+  restore_from: 
+  sample_client_num: 3
+  sample_client_rate: 1.0
+  sampler: uniform
+  save_client_model: True
+  save_freq: -1
+  save_to: glue.ckpt/glue_roberta_large_lora_mnli_target90.ckpt
+  share_local_model: True
+  total_round_num: 500
+  unseen_clients_rate: 0.0
+  use_diff: False
+  use_ss: False
+fedopt:
+  use: False
+fedprox:
+  constrain: B
+  constrain_parts: AB
+  mu: 2.0
+  mu_max_multiplier: 1.0
+  use: True
+fedsageplus:
+  a: 1.0
+  b: 1.0
+  c: 1.0
+  fedgen_epoch: 200
+  gen_hidden: 128
+  hide_portion: 0.5
+  loc_epoch: 1
+  num_pred: 5
+fedswa:
+  use: False
+finetune:
+  batch_or_epoch: epoch
+  before_eval: False
+  epoch_linear: 10
+  freeze_param: 
+  local_param: []
+  local_update_steps: 1
+  lr_linear: 0.005
+  optimizer:
+    lr: 0.1
+    type: SGD
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  simple_tuning: False
+  weight_decay: 0.0
+flitplus:
+  factor_ema: 0.8
+  lambdavat: 0.5
+  tmpFed: 0.5
+  weightReg: 1.0
+gcflplus:
+  EPS_1: 0.05
+  EPS_2: 0.1
+  seq_length: 5
+  standardize: False
+grad:
+  grad_accum_count: 1
+  grad_clip: 1.0
+  grad_clip_type: norm
+hpo:
+  fedex:
+    cutoff: 0.0
+    diff: False
+    eta0: -1.0
+    flatten_ss: True
+    gamma: 0.0
+    pi_lr: 0.01
+    psn: False
+    sched: auto
+    ss: 
+    use: False
+  fts:
+    M: 100
+    M_target: 200
+    allow_load_existing_info: True
+    diff: False
+    fed_bo_max_iter: 50
+    g_var: 1e-06
+    gp_opt_schedule: 1
+    local_bo_epochs: 50
+    local_bo_max_iter: 50
+    ls: 1.0
+    obs_noise: 1e-06
+    ss: 
+    target_clients: []
+    use: False
+    v_kernel: 1.0
+    var: 0.1
+  init_cand_num: 16
+  larger_better: False
+  metric: client_summarized_weighted_avg.val_loss
+  num_workers: 0
+  pbt:
+    max_stage: 5
+    perf_threshold: 0.1
+  pfedhpo:
+    discrete: False
+    ss: 
+    target_fl_total_round: 1000
+    train_anchor: False
+    train_fl: False
+    use: False
+  scheduler: rs
+  sha:
+    budgets: []
+    elim_rate: 3
+    iter: 0
+  ss: 
+  table:
+    eps: 0.1
+    idx: 0
+    num: 27
+  trial_index: 0
+  working_folder: hpo
+llm:
+  adapter:
+    args: [{'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 16, 'lora_dropout': 0.05, 'bias': 'none', 'target_modules': ['query', 'key', 'value']}]
+    base_on_cpu: False
+    dual_lora: True
+    global_adapter_name: global
+    local_adapter_name: local
+    mv_to_cpu: False
+    train_device: auto
+    use: True
+  cache:
+    model: 
+  chat:
+    max_history_len: 10
+    max_len: 100
+  deepspeed:
+    ds_config: 
+    use: False
+  gsm8k_eval:
+    accuracy_eval_interval: 50
+    collect_predictions_interval: 100
+    generation_do_sample: True
+    generation_max_new_tokens: 256
+    generation_temperature: 0.2
+    generation_top_p: 0.95
+    max_eval_samples: 0
+    progress_log_interval: 20
+  hf:
+    endpoint: 
+    quantization:
+      compute_dtype: float16
+      load_in_4bit: False
+      load_in_8bit: False
+      quant_type: nf4
+      use_double_quant: True
+  max_seq_len: 512
+  offsite_tuning:
+    emu_align:
+      data:
+        root: data
+        splits: [0.8, 0.1, 0.1]
+        type: alpaca@llm
+      exit_after_align: False
+      restore_from: 
+      save_to: 
+      train:
+        batch_or_epoch: batch
+        kd_loss_weight: 0.9
+        lm_loss_weight: 0.1
+        local_update_steps: 10
+        optimizer:
+          lr: 0.01
+          type: SGD
+      use: False
+    emu_l: 1
+    emu_r: 10
+    eval_type: emu
+    kwargs: [{}]
+    strategy: drop_layer
+    use: False
+  retry_on_nan_loss: False
+  server_b_train:
+    batch_size: 64
+    data_type: 
+    enabled: True
+    epochs: 1
+    lr: 0.0005
+    matched: True
+    max_samples: 300
+    min_lr: 5e-06
+    num_workers: 4
+    pin_memory: True
+    proximal_mu: 0.5
+    weight_decay: 0.05
+  tok_len: 256
+model:
+  contrast_temp: 1.0
+  contrast_topk: 100
+  downstream_tasks: []
+  dropout: 0.5
+  embed_size: 8
+  freeze_base: True
+  gamma: 0
+  graph_pooling: mean
+  hidden: 256
+  in_channels: 0
+  init_global_lora_zero: True
+  input_shape: ()
+  label_smoothing: 0.05
+  lambda_: 0.1
+  layer: 2
+  length_penalty: 2.0
+  lora_rank: 4
+  max_answer_len: 30
+  max_length: 200
+  max_tree_depth: 3
+  min_length: 1
+  model_num_per_trainer: 1
+  model_type: google/bert_uncased_L-2_H-128_A-2
+  n_best_size: 20
+  no_repeat_ngram_size: 3
+  null_score_diff_threshold: 0.0
+  num_beams: 5
+  num_item: 0
+  num_labels: 1
+  num_of_trees: 10
+  num_user: 0
+  out_channels: 1
+  pretrain_tasks: []
+  stage: 
+  task: node
+  type: FacebookAI/roberta-large@huggingface_llm
+  use_bias: True
+  use_contrastive_loss: False
+  use_lora: True
+monitor:
+  wandb:
+    client_train_info: True
+    entity: None
+    project: fedpod-lora-mnli
+    use: False
+nbafl:
+  use: False
+outdir: exp/roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+personalization:
+  K: 5
+  beta: 1.0
+  epoch_feature: 1
+  epoch_linear: 2
+  local_param: []
+  local_update_steps: 15
+  lr: 0.005
+  lr_feature: 0.1
+  lr_linear: 0.1
+  regular_weight: 0.1
+  share_non_trainable_para: False
+  upload_lora_A_only: False
+  weight_decay: 0.0
+print_decimal_digits: 6
+quantization:
+  method: none
+  nbits: 8
+regularizer:
+  mu: 2.0
+  type: proximal_regularizer
+seed: 337555
+sgdmf:
+  use: False
+train:
+  batch_or_epoch: batch
+  data_para_dids: []
+  grad_accum_steps: 1
+  is_enable_half: False
+  local_update_steps: 15
+  optimizer:
+    betas: [0.9, 0.999]
+    eps: 1e-08
+    lr: 0.005
+    type: AdamW
+    weight_decay: 0.01
+  scheduler:
+    T_max: 7500
+    eta_min: 5e-06
+    type: CosineAnnealingLR
+    warmup_ratio: 0.2
+    warmup_steps: 0
+  use_bf16: False
+  vera:
+    lr_c: 0.01
+trainer:
+  disp_freq: 50
+  local_entropy:
+    alpha: 0.75
+    eps: 0.0001
+    gamma: 0.03
+    inc_factor: 1.0
+  log_freq: 20
+  sam:
+    adaptive: False
+    eta: 0.0
+    rho: 1.0
+  save_freq: 500
+  task_type: classification
+  type: gluetrainer
+  val_freq: 100000000
+use_gpu: True
+verbose: 1
+vertical:
+  use: False
+wandb:
+  use: False
+2026-09-20 20:05:08,609 (fed_runner:874) INFO: Client 2 has been set up ... 
+2026-09-20 20:05:08,614 (cfg_fl_setting:181) WARNING: Users specify both valid sample_client_rate as 1.0 and sample_client_num as 3.
+		We will use the sample_client_rate value to calculate the actual number of participated clients as 3.
+2026-09-20 20:05:08,646 (config:243) INFO: the used configs are: 
+adapter:
+  use: False
+aggregator:
+  BFT_args:
+    
+  byzantine_node_num: 0
+  inside_weight: 1.0
+  num_agg_groups: 1
+  num_agg_topk: []
+  outside_weight: 0.0
+  robust_rule: fedavg
+asyn:
+  use: False
+attack:
+  alpha_TV: 0.001
+  alpha_prop_loss: 0
+  attack_method: 
+  attacker_id: -1
+  classifier_PIA: randomforest
+  edge_num: 100
+  edge_path: edge_data/
+  freq: 10
+  info_diff_type: l2
+  inject_round: 0
+  insert_round: 100000
+  label_type: dirty
+  max_ite: 400
+  mean: [0.9637]
+  mia_is_simulate_in: False
+  mia_simulate_in_round: 20
+  pgd_eps: 2
+  pgd_lr: 0.1
+  pgd_poisoning: False
+  poison_ratio: 0.5
+  reconstruct_lr: 0.01
+  reconstruct_optim: Adam
+  scale_para: 1.0
+  scale_poisoning: False
+  self_epoch: 6
+  self_lr: 0.05
+  self_opt: False
+  setting: fix
+  std: [0.1592]
+  target_label_ind: -1
+  trigger_path: trigger/
+  trigger_type: edge
+backend: torch
+cfg_file: 
+check_completeness: False
+criterion:
+  label_smoothing: 0.05
+  type: CrossEntropyLoss
+data:
+  args: []
+  augmentation:
+    delete_prob: 0.1
+    enabled: False
+    methods: ['synonym', 'random_delete', 'random_swap']
+    ratio: 0.5
+    swap_prob: 0.1
+    synonym_prob: 0.1
+  batch_size: 64
+  cSBM_phi: [0.5, 0.5, 0.5]
+  cache_dir: 
+  consistent_label_distribution: True
+  drop_last: False
+  file_path: 
+  hetero_data_name: []
+  hetero_synth_batch_size: 32
+  hetero_synth_feat_dim: 128
+  hetero_synth_prim_weight: 0.5
+  is_debug: False
+  label_list: ['entailment', 'neutral', 'contradiction']
+  loader: 
+  matched: True
+  max_query_len: 128
+  max_seq_len: 384
+  max_tgt_len: 128
+  noise_ratio: 0.0
+  num_contrast: 0
+  num_labels: 3
+  num_of_client_for_data: []
+  num_steps: 30
+  num_workers: 0
+  pre_transform: []
+  quadratic:
+    dim: 1
+    max_curv: 12.5
+    min_curv: 0.02
+  root: data/
+  save_data: False
+  server_holds_all: False
+  share_val_test: False
+  shuffle: True
+  sizes: [10, 5]
+  splits: [0.8, 0.1, 0.1]
+  splitter: lda
+  splitter_args: [{'alpha': 0.5}]
+  subsample: 1.0
+  target_transform: []
+  test_pre_transform: []
+  test_target_transform: []
+  test_transform: []
+  transform: []
+  trunc_stride: 128
+  type: mnli@glue
+  val_pre_transform: []
+  val_target_transform: []
+  val_transform: []
+  walk_length: 2
+dataloader:
+  batch_size: 24
+  drop_last: False
+  eval_batch_size: 256
+  num_steps: 30
+  num_workers: 4
+  pin_memory: True
+  shuffle: True
+  sizes: [10, 5]
+  theta: -1
+  type: base
+  walk_length: 2
+debug:
+  enable: False
+  profile: False
+  verbose: False
+device: 0
+distribute:
+  use: False
+early_stop:
+  delta: 0.0
+  improve_indicator_mode: best
+  patience: 30
+  upper_bound: 1.0
+eval:
+  best_res_update_round_wise_key: val_accuracy
+  count_flops: False
+  freq: 100
+  local_train_eval_interval: 100
+  metrics: ['accuracy']
+  monitoring: []
+  report: ['weighted_avg', 'avg', 'fairness', 'raw']
+  split: ['val']
+eval_device: -1
+expname: roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+expname_tag: 
+feat_engr:
+  num_bins: 5
+  scenario: hfl
+  secure:
+    dp:
+      
+    encrypt:
+      type: dummy
+    key_size: 3072
+    type: encrypt
+  selec_threshold: 0.05
+  selec_woe_binning: quantile
+  type: 
+federate:
+  atc_load_from: 
+  atc_vanilla: False
+  client_idx_for_local_train: 0
+  client_num: 3
+  data_weighted_aggr: False
+  freeze_A: False
+  ignore_weight: False
+  join_in_info: []
+  make_global_eval: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+  merge_test_data: False
+  merge_val_data: False
+  method: lora
+  mode: standalone
+  online_aggr: False
+  process_num: 1
+  resource_info_file: 
+  restore_from: 
+  sample_client_num: 3
+  sample_client_rate: 1.0
+  sampler: uniform
+  save_client_model: True
+  save_freq: -1
+  save_to: glue.ckpt/glue_roberta_large_lora_mnli_target90.ckpt
+  share_local_model: True
+  total_round_num: 500
+  unseen_clients_rate: 0.0
+  use_diff: False
+  use_ss: False
+fedopt:
+  use: False
+fedprox:
+  constrain: B
+  constrain_parts: AB
+  mu: 2.0
+  mu_max_multiplier: 1.0
+  use: True
+fedsageplus:
+  a: 1.0
+  b: 1.0
+  c: 1.0
+  fedgen_epoch: 200
+  gen_hidden: 128
+  hide_portion: 0.5
+  loc_epoch: 1
+  num_pred: 5
+fedswa:
+  use: False
+finetune:
+  batch_or_epoch: epoch
+  before_eval: False
+  epoch_linear: 10
+  freeze_param: 
+  local_param: []
+  local_update_steps: 1
+  lr_linear: 0.005
+  optimizer:
+    lr: 0.1
+    type: SGD
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  simple_tuning: False
+  weight_decay: 0.0
+flitplus:
+  factor_ema: 0.8
+  lambdavat: 0.5
+  tmpFed: 0.5
+  weightReg: 1.0
+gcflplus:
+  EPS_1: 0.05
+  EPS_2: 0.1
+  seq_length: 5
+  standardize: False
+grad:
+  grad_accum_count: 1
+  grad_clip: 1.0
+  grad_clip_type: norm
+hpo:
+  fedex:
+    cutoff: 0.0
+    diff: False
+    eta0: -1.0
+    flatten_ss: True
+    gamma: 0.0
+    pi_lr: 0.01
+    psn: False
+    sched: auto
+    ss: 
+    use: False
+  fts:
+    M: 100
+    M_target: 200
+    allow_load_existing_info: True
+    diff: False
+    fed_bo_max_iter: 50
+    g_var: 1e-06
+    gp_opt_schedule: 1
+    local_bo_epochs: 50
+    local_bo_max_iter: 50
+    ls: 1.0
+    obs_noise: 1e-06
+    ss: 
+    target_clients: []
+    use: False
+    v_kernel: 1.0
+    var: 0.1
+  init_cand_num: 16
+  larger_better: False
+  metric: client_summarized_weighted_avg.val_loss
+  num_workers: 0
+  pbt:
+    max_stage: 5
+    perf_threshold: 0.1
+  pfedhpo:
+    discrete: False
+    ss: 
+    target_fl_total_round: 1000
+    train_anchor: False
+    train_fl: False
+    use: False
+  scheduler: rs
+  sha:
+    budgets: []
+    elim_rate: 3
+    iter: 0
+  ss: 
+  table:
+    eps: 0.1
+    idx: 0
+    num: 27
+  trial_index: 0
+  working_folder: hpo
+llm:
+  adapter:
+    args: [{'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 16, 'lora_dropout': 0.05, 'bias': 'none', 'target_modules': ['query', 'key', 'value']}]
+    base_on_cpu: False
+    dual_lora: True
+    global_adapter_name: global
+    local_adapter_name: local
+    mv_to_cpu: False
+    train_device: auto
+    use: True
+  cache:
+    model: 
+  chat:
+    max_history_len: 10
+    max_len: 100
+  deepspeed:
+    ds_config: 
+    use: False
+  gsm8k_eval:
+    accuracy_eval_interval: 50
+    collect_predictions_interval: 100
+    generation_do_sample: True
+    generation_max_new_tokens: 256
+    generation_temperature: 0.2
+    generation_top_p: 0.95
+    max_eval_samples: 0
+    progress_log_interval: 20
+  hf:
+    endpoint: 
+    quantization:
+      compute_dtype: float16
+      load_in_4bit: False
+      load_in_8bit: False
+      quant_type: nf4
+      use_double_quant: True
+  max_seq_len: 512
+  offsite_tuning:
+    emu_align:
+      data:
+        root: data
+        splits: [0.8, 0.1, 0.1]
+        type: alpaca@llm
+      exit_after_align: False
+      restore_from: 
+      save_to: 
+      train:
+        batch_or_epoch: batch
+        kd_loss_weight: 0.9
+        lm_loss_weight: 0.1
+        local_update_steps: 10
+        optimizer:
+          lr: 0.01
+          type: SGD
+      use: False
+    emu_l: 1
+    emu_r: 10
+    eval_type: emu
+    kwargs: [{}]
+    strategy: drop_layer
+    use: False
+  retry_on_nan_loss: False
+  server_b_train:
+    batch_size: 64
+    data_type: 
+    enabled: True
+    epochs: 1
+    lr: 0.0005
+    matched: True
+    max_samples: 300
+    min_lr: 5e-06
+    num_workers: 4
+    pin_memory: True
+    proximal_mu: 0.5
+    weight_decay: 0.05
+  tok_len: 256
+model:
+  contrast_temp: 1.0
+  contrast_topk: 100
+  downstream_tasks: []
+  dropout: 0.5
+  embed_size: 8
+  freeze_base: True
+  gamma: 0
+  graph_pooling: mean
+  hidden: 256
+  in_channels: 0
+  init_global_lora_zero: True
+  input_shape: ()
+  label_smoothing: 0.05
+  lambda_: 0.1
+  layer: 2
+  length_penalty: 2.0
+  lora_rank: 4
+  max_answer_len: 30
+  max_length: 200
+  max_tree_depth: 3
+  min_length: 1
+  model_num_per_trainer: 1
+  model_type: google/bert_uncased_L-2_H-128_A-2
+  n_best_size: 20
+  no_repeat_ngram_size: 3
+  null_score_diff_threshold: 0.0
+  num_beams: 5
+  num_item: 0
+  num_labels: 1
+  num_of_trees: 10
+  num_user: 0
+  out_channels: 1
+  pretrain_tasks: []
+  stage: 
+  task: node
+  type: FacebookAI/roberta-large@huggingface_llm
+  use_bias: True
+  use_contrastive_loss: False
+  use_lora: True
+monitor:
+  wandb:
+    client_train_info: True
+    entity: None
+    project: fedpod-lora-mnli
+    use: False
+nbafl:
+  use: False
+outdir: exp/roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+personalization:
+  K: 5
+  beta: 1.0
+  epoch_feature: 1
+  epoch_linear: 2
+  local_param: []
+  local_update_steps: 15
+  lr: 0.005
+  lr_feature: 0.1
+  lr_linear: 0.1
+  regular_weight: 0.1
+  share_non_trainable_para: False
+  upload_lora_A_only: False
+  weight_decay: 0.0
+print_decimal_digits: 6
+quantization:
+  method: none
+  nbits: 8
+regularizer:
+  mu: 2.0
+  type: proximal_regularizer
+seed: 337555
+sgdmf:
+  use: False
+train:
+  batch_or_epoch: batch
+  data_para_dids: []
+  grad_accum_steps: 1
+  is_enable_half: False
+  local_update_steps: 15
+  optimizer:
+    betas: [0.9, 0.999]
+    eps: 1e-08
+    lr: 0.005
+    type: AdamW
+    weight_decay: 0.01
+  scheduler:
+    T_max: 7500
+    eta_min: 5e-06
+    type: CosineAnnealingLR
+    warmup_ratio: 0.2
+    warmup_steps: 0
+  use_bf16: False
+  vera:
+    lr_c: 0.01
+trainer:
+  disp_freq: 50
+  local_entropy:
+    alpha: 0.75
+    eps: 0.0001
+    gamma: 0.03
+    inc_factor: 1.0
+  log_freq: 20
+  sam:
+    adaptive: False
+    eta: 0.0
+    rho: 1.0
+  save_freq: 500
+  task_type: classification
+  type: gluetrainer
+  val_freq: 100000000
+use_gpu: True
+verbose: 1
+vertical:
+  use: False
+wandb:
+  use: False
+2026-09-20 20:05:08,651 (fed_runner:874) INFO: Client 3 has been set up ... 
+2026-09-20 20:05:08,695 (server:1662) INFO: ----------- Starting training (Round #0) -------------
+2026-09-20 20:05:08,705 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:05:08,719 (client:461) INFO: [Client #1] Round 0: 使用初始 local adapter
+2026-09-20 20:05:08,726 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:05:09,320 (trainer:505) INFO: 训练开始时显存使用: 1.365 GB
+2026-09-20 20:05:15,704 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:05:15,781 (trainer:835) INFO: [Trainer] 首次初始化：用 local adapter 参数初始化 global adapter
+2026-09-20 20:05:15,816 (trainer:845) INFO: [Trainer] Round 0: 已更新 global_lora_params 锚点（initialize_global_from_local 后）
+2026-09-20 20:05:15,819 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:05:26,328 (trainer:900) INFO: 训练结束时显存使用: 1.44 GB, 峰值显存: 14.539 GB
+2026-09-20 20:05:27,233 (trainer:942) INFO: 本地训练集评估结果: {'accuracy': 0.358333}
+2026-09-20 20:05:27,233 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.0995, 训练时间: 17.57秒
+2026-09-20 20:05:27,250 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:05:27,258 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 0), 参数数量: 148
+2026-09-20 20:05:27,272 (client:545) INFO: {'Role': 'Client #1', 'Round': 0, 'Results_raw': {'train_loss': 395.834498, 'train_total': 360, 'train_avg_loss': 1.09954, 'train_training_time': 17.56959, 'train_accuracy': 0.358333}}
+2026-09-20 20:05:27,282 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:05:27,297 (client:461) INFO: [Client #2] Round 0: 使用初始 local adapter
+2026-09-20 20:05:27,303 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:05:27,881 (trainer:505) INFO: 训练开始时显存使用: 1.464 GB
+2026-09-20 20:05:34,504 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:05:34,590 (trainer:835) INFO: [Trainer] 首次初始化：用 local adapter 参数初始化 global adapter
+2026-09-20 20:05:34,626 (trainer:845) INFO: [Trainer] Round 0: 已更新 global_lora_params 锚点（initialize_global_from_local 后）
+2026-09-20 20:05:34,629 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:05:45,105 (trainer:900) INFO: 训练结束时显存使用: 1.498 GB, 峰值显存: 14.614 GB
+2026-09-20 20:05:45,996 (trainer:942) INFO: 本地训练集评估结果: {'accuracy': 0.341667}
+2026-09-20 20:05:45,996 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1046, 训练时间: 17.77秒
+2026-09-20 20:05:46,023 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:05:46,030 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 0), 参数数量: 148
+2026-09-20 20:05:46,043 (client:545) INFO: {'Role': 'Client #2', 'Round': 0, 'Results_raw': {'train_loss': 397.650681, 'train_total': 360, 'train_avg_loss': 1.104585, 'train_training_time': 17.767035, 'train_accuracy': 0.341667}}
+2026-09-20 20:05:46,053 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:05:46,067 (client:461) INFO: [Client #3] Round 0: 使用初始 local adapter
+2026-09-20 20:05:46,075 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:05:46,644 (trainer:505) INFO: 训练开始时显存使用: 1.523 GB
+2026-09-20 20:05:53,292 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:05:53,375 (trainer:835) INFO: [Trainer] 首次初始化：用 local adapter 参数初始化 global adapter
+2026-09-20 20:05:53,411 (trainer:845) INFO: [Trainer] Round 0: 已更新 global_lora_params 锚点（initialize_global_from_local 后）
+2026-09-20 20:05:53,416 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:06:03,849 (trainer:900) INFO: 训练结束时显存使用: 1.557 GB, 峰值显存: 14.673 GB
+2026-09-20 20:06:04,755 (trainer:942) INFO: 本地训练集评估结果: {'accuracy': 0.369444}
+2026-09-20 20:06:04,755 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1023, 训练时间: 17.74秒
+2026-09-20 20:06:04,779 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:06:04,786 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 0), 参数数量: 148
+2026-09-20 20:06:04,800 (client:545) INFO: {'Role': 'Client #3', 'Round': 0, 'Results_raw': {'train_loss': 396.819005, 'train_total': 360, 'train_avg_loss': 1.102275, 'train_training_time': 17.7407, 'train_accuracy': 0.369444}}
+2026-09-20 20:06:04,841 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 1).
+2026-09-20 20:06:04,844 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 1).
+2026-09-20 20:06:04,870 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:06:04,870 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:06:05,186 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:06:05,187 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:06:05,187 (server:711) INFO: Loading GLUE/mnli dataset for B matrix training
+2026-09-20 20:06:15,595 (server:729) INFO: Loaded dataset: Dataset({
+    features: ['premise', 'hypothesis', 'label', 'idx'],
+    num_rows: 9815
+})
+2026-09-20 20:06:15,601 (server:741) INFO: Truncated server B-training dataset to 300 samples for smoke/bring-up runs
+2026-09-20 20:06:16,361 (server:754) INFO: Loaded tokenizer: RobertaTokenizerFast(name_or_path='FacebookAI/roberta-large', vocab_size=50265, model_max_length=256, is_fast=True, padding_side='right', truncation_side='right', special_tokens={'bos_token': '<s>', 'eos_token': '</s>', 'unk_token': '<unk>', 'sep_token': '</s>', 'pad_token': '<pad>', 'cls_token': '<s>', 'mask_token': '<mask>'}, clean_up_tokenization_spaces=True),  added_tokens_decoder={
+	0: AddedToken("<s>", rstrip=False, lstrip=False, single_word=False, normalized=True, special=True),
+	1: AddedToken("<pad>", rstrip=False, lstrip=False, single_word=False, normalized=True, special=True),
+	2: AddedToken("</s>", rstrip=False, lstrip=False, single_word=False, normalized=True, special=True),
+	3: AddedToken("<unk>", rstrip=False, lstrip=False, single_word=False, normalized=True, special=True),
+	50264: AddedToken("<mask>", rstrip=False, lstrip=True, single_word=False, normalized=False, special=True),
+}
+2026-09-20 20:06:22,735 (server:830) INFO: Dataset preprocessing completed
+2026-09-20 20:06:22,735 (server:851) INFO: Cached preprocessed dataset for future rounds
+2026-09-20 20:06:22,736 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:06:22,840 (server:888) INFO: Training B matrices with learning rate: 0.0005, epochs: 1, weight decay: 0.05
+2026-09-20 20:06:22,863 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:06:22,884 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:06:22,894 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:06:22,898 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:06:22,904 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:06:24,536 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 127.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.61 GiB memory in use. Of the allocated memory 28.13 GiB is allocated by PyTorch, and 168.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:06:25,813 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 64.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 63.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.67 GiB memory in use. Of the allocated memory 28.24 GiB is allocated by PyTorch, and 120.91 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:06:26,944 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 63.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.67 GiB memory in use. Of the allocated memory 28.13 GiB is allocated by PyTorch, and 232.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:06:28,130 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 63.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.67 GiB memory in use. Of the allocated memory 28.13 GiB is allocated by PyTorch, and 232.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:06:29,455 (server:1140) INFO: Epoch 1/1 completed in 6.55s, Effective B-train batches: 1, Average Loss: 1.0858
+2026-09-20 20:06:29,953 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.229, max=0.0452, avg=0.0448
+2026-09-20 20:06:29,953 (server:1156) INFO: B matrices training completed in 7.05s
+2026-09-20 20:06:29,961 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:06:30,010 (server:451) INFO: ----------- Starting a new training round (Round #1) -------------
+2026-09-20 20:06:30,033 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:06:30,047 (client:433) INFO: [Client #2] Round 1: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:06:30,048 (client:440) INFO: [Client #2] Round 1: global adapter 已被服务端聚合更新
+2026-09-20 20:06:30,048 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:06:30,064 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:06:30,948 (trainer:505) INFO: 训练开始时显存使用: 1.557 GB
+2026-09-20 20:06:32,792 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:06:37,502 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:06:37,523 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:06:48,091 (trainer:900) INFO: 训练结束时显存使用: 1.557 GB, 峰值显存: 28.3 GB
+2026-09-20 20:06:48,971 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1306, 训练时间: 18.0秒
+2026-09-20 20:06:48,999 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:06:49,007 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 1), 参数数量: 148
+2026-09-20 20:06:49,020 (client:545) INFO: {'Role': 'Client #2', 'Round': 1, 'Results_raw': {'train_loss': 407.009809, 'train_total': 360, 'train_avg_loss': 1.130583, 'train_training_time': 17.996653, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:06:49,031 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:06:49,046 (client:433) INFO: [Client #1] Round 1: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:06:49,046 (client:440) INFO: [Client #1] Round 1: global adapter 已被服务端聚合更新
+2026-09-20 20:06:49,046 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:06:49,066 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:06:49,630 (trainer:505) INFO: 训练开始时显存使用: 1.549 GB
+2026-09-20 20:06:51,948 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:06:56,519 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:06:56,536 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:07:07,072 (trainer:900) INFO: 训练结束时显存使用: 1.549 GB, 峰值显存: 28.3 GB
+2026-09-20 20:07:07,965 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1135, 训练时间: 17.98秒
+2026-09-20 20:07:07,995 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:07:08,003 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 1), 参数数量: 148
+2026-09-20 20:07:08,017 (client:545) INFO: {'Role': 'Client #1', 'Round': 1, 'Results_raw': {'train_loss': 400.867115, 'train_total': 360, 'train_avg_loss': 1.11352, 'train_training_time': 17.97507, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:07:08,027 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:07:08,042 (client:433) INFO: [Client #3] Round 1: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:07:08,042 (client:440) INFO: [Client #3] Round 1: global adapter 已被服务端聚合更新
+2026-09-20 20:07:08,042 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:07:08,058 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:07:08,622 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:07:11,117 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:07:15,546 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:07:15,563 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:07:26,060 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:07:26,953 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1298, 训练时间: 17.97秒
+2026-09-20 20:07:26,985 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:07:26,993 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 1), 参数数量: 148
+2026-09-20 20:07:27,007 (client:545) INFO: {'Role': 'Client #3', 'Round': 1, 'Results_raw': {'train_loss': 406.741696, 'train_total': 360, 'train_avg_loss': 1.129838, 'train_training_time': 17.971231, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:07:27,053 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 2).
+2026-09-20 20:07:27,055 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 2).
+2026-09-20 20:07:27,082 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:07:27,082 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:07:27,398 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:07:27,398 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:07:27,398 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:07:27,398 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:07:27,500 (server:888) INFO: Training B matrices with learning rate: 0.000499, epochs: 1, weight decay: 0.05
+2026-09-20 20:07:27,538 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:07:27,552 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:07:27,562 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:07:27,566 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:07:27,572 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:07:29,051 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 107.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 214.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:07:30,178 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 107.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 214.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:07:31,471 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 107.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 214.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:07:32,787 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 107.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 214.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:07:34,226 (server:1140) INFO: Epoch 1/1 completed in 6.65s, Effective B-train batches: 1, Average Loss: 1.133
+2026-09-20 20:07:34,768 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.2097, max=0.0452, avg=0.0446
+2026-09-20 20:07:34,768 (server:1156) INFO: B matrices training completed in 7.2s
+2026-09-20 20:07:34,776 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:07:34,817 (server:451) INFO: ----------- Starting a new training round (Round #2) -------------
+2026-09-20 20:07:34,839 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:07:34,853 (client:433) INFO: [Client #1] Round 2: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:07:34,853 (client:440) INFO: [Client #1] Round 2: global adapter 已被服务端聚合更新
+2026-09-20 20:07:34,853 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:07:34,869 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:07:35,703 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:07:38,094 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:07:42,573 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:07:42,590 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:07:50,892 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:07:51,783 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.0941, 训练时间: 15.99秒
+2026-09-20 20:07:51,814 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:07:51,822 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 2), 参数数量: 148
+2026-09-20 20:07:51,836 (client:545) INFO: {'Role': 'Client #1', 'Round': 2, 'Results_raw': {'train_loss': 393.875467, 'train_total': 360, 'train_avg_loss': 1.094099, 'train_training_time': 15.992372, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:07:51,846 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:07:51,861 (client:433) INFO: [Client #2] Round 2: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:07:51,861 (client:440) INFO: [Client #2] Round 2: global adapter 已被服务端聚合更新
+2026-09-20 20:07:51,861 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:07:51,877 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:07:52,436 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:07:54,670 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:07:58,165 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:07:58,182 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:08:06,420 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:08:07,304 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1106, 训练时间: 14.51秒
+2026-09-20 20:08:07,334 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:08:07,342 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 2), 参数数量: 148
+2026-09-20 20:08:07,355 (client:545) INFO: {'Role': 'Client #2', 'Round': 2, 'Results_raw': {'train_loss': 399.799822, 'train_total': 360, 'train_avg_loss': 1.110555, 'train_training_time': 14.512515, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:08:07,364 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:08:07,378 (client:433) INFO: [Client #3] Round 2: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:08:07,378 (client:440) INFO: [Client #3] Round 2: global adapter 已被服务端聚合更新
+2026-09-20 20:08:07,379 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:08:07,394 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:08:07,949 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:08:10,290 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:08:13,791 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:08:13,808 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:08:22,057 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:08:22,956 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.118, 训练时间: 14.63秒
+2026-09-20 20:08:22,988 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:08:22,996 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 2), 参数数量: 148
+2026-09-20 20:08:23,009 (client:545) INFO: {'Role': 'Client #3', 'Round': 2, 'Results_raw': {'train_loss': 402.466859, 'train_total': 360, 'train_avg_loss': 1.117963, 'train_training_time': 14.6314, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:08:23,043 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 3).
+2026-09-20 20:08:23,049 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 3).
+2026-09-20 20:08:23,091 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:08:23,091 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:08:23,416 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:08:23,417 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:08:23,417 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:08:23,417 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:08:23,492 (server:888) INFO: Training B matrices with learning rate: 0.000498, epochs: 1, weight decay: 0.05
+2026-09-20 20:08:23,512 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:08:23,526 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:08:23,537 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:08:23,540 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:08:23,547 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:08:24,776 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:08:25,683 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:08:26,597 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:08:27,506 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:08:28,584 (server:1140) INFO: Epoch 1/1 completed in 5.04s, Effective B-train batches: 1, Average Loss: 1.1199
+2026-09-20 20:08:28,871 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.2141, max=0.0451, avg=0.0446
+2026-09-20 20:08:28,872 (server:1156) INFO: B matrices training completed in 5.32s
+2026-09-20 20:08:28,881 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:08:28,928 (server:451) INFO: ----------- Starting a new training round (Round #3) -------------
+2026-09-20 20:08:28,955 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:08:28,973 (client:433) INFO: [Client #2] Round 3: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:08:28,973 (client:440) INFO: [Client #2] Round 3: global adapter 已被服务端聚合更新
+2026-09-20 20:08:28,973 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:08:28,992 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:08:29,870 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:08:32,255 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:08:35,750 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:08:35,767 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:08:44,034 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:08:44,922 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.0977, 训练时间: 15.0秒
+2026-09-20 20:08:44,956 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:08:44,963 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 3), 参数数量: 148
+2026-09-20 20:08:44,977 (client:545) INFO: {'Role': 'Client #2', 'Round': 3, 'Results_raw': {'train_loss': 395.179928, 'train_total': 360, 'train_avg_loss': 1.097722, 'train_training_time': 15.004982, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:08:44,988 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:08:45,002 (client:433) INFO: [Client #1] Round 3: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:08:45,002 (client:440) INFO: [Client #1] Round 3: global adapter 已被服务端聚合更新
+2026-09-20 20:08:45,003 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:08:45,018 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:08:45,573 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:08:47,908 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:08:51,400 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:08:51,417 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:08:59,683 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:09:00,578 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1221, 训练时间: 14.63秒
+2026-09-20 20:09:00,607 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:09:00,615 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 3), 参数数量: 148
+2026-09-20 20:09:00,629 (client:545) INFO: {'Role': 'Client #1', 'Round': 3, 'Results_raw': {'train_loss': 403.958216, 'train_total': 360, 'train_avg_loss': 1.122106, 'train_training_time': 14.633722, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:09:00,639 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:09:00,654 (client:433) INFO: [Client #3] Round 3: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:09:00,654 (client:440) INFO: [Client #3] Round 3: global adapter 已被服务端聚合更新
+2026-09-20 20:09:00,654 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:09:00,670 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:09:01,238 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:09:03,649 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:09:07,156 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:09:07,173 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:09:15,431 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:09:16,325 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1182, 训练时间: 14.73秒
+2026-09-20 20:09:16,353 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:09:16,361 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 3), 参数数量: 148
+2026-09-20 20:09:16,374 (client:545) INFO: {'Role': 'Client #3', 'Round': 3, 'Results_raw': {'train_loss': 402.560875, 'train_total': 360, 'train_avg_loss': 1.118225, 'train_training_time': 14.730769, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:09:16,414 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 4).
+2026-09-20 20:09:16,416 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 4).
+2026-09-20 20:09:16,441 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:09:16,442 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:09:16,763 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:09:16,763 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:09:16,763 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:09:16,764 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:09:16,834 (server:888) INFO: Training B matrices with learning rate: 0.000497, epochs: 1, weight decay: 0.05
+2026-09-20 20:09:16,854 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:09:16,867 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:09:16,877 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:09:16,881 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:09:16,887 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:09:18,136 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:09:19,049 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:09:19,962 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:09:20,875 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:09:21,897 (server:1140) INFO: Epoch 1/1 completed in 5.01s, Effective B-train batches: 1, Average Loss: 1.082
+2026-09-20 20:09:22,236 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.2102, max=0.045, avg=0.0446
+2026-09-20 20:09:22,237 (server:1156) INFO: B matrices training completed in 5.35s
+2026-09-20 20:09:22,245 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:09:22,285 (server:451) INFO: ----------- Starting a new training round (Round #4) -------------
+2026-09-20 20:09:22,314 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:09:22,328 (client:433) INFO: [Client #1] Round 4: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:09:22,329 (client:440) INFO: [Client #1] Round 4: global adapter 已被服务端聚合更新
+2026-09-20 20:09:22,329 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:09:22,345 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:09:23,177 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:09:25,494 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:09:28,989 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:09:29,006 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:09:37,266 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:09:38,155 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.0966, 训练时间: 14.89秒
+2026-09-20 20:09:38,180 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:09:38,195 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 4), 参数数量: 148
+2026-09-20 20:09:38,209 (client:545) INFO: {'Role': 'Client #1', 'Round': 4, 'Results_raw': {'train_loss': 394.787384, 'train_total': 360, 'train_avg_loss': 1.096632, 'train_training_time': 14.890007, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:09:38,218 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:09:38,233 (client:433) INFO: [Client #3] Round 4: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:09:38,233 (client:440) INFO: [Client #3] Round 4: global adapter 已被服务端聚合更新
+2026-09-20 20:09:38,233 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:09:38,249 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:09:38,813 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:09:41,128 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:09:44,609 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:09:44,625 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:09:52,900 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:09:53,792 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1388, 训练时间: 14.62秒
+2026-09-20 20:09:53,824 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:09:53,832 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 4), 参数数量: 148
+2026-09-20 20:09:53,847 (client:545) INFO: {'Role': 'Client #3', 'Round': 4, 'Results_raw': {'train_loss': 409.965863, 'train_total': 360, 'train_avg_loss': 1.138794, 'train_training_time': 14.619989, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:09:53,856 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:09:53,871 (client:433) INFO: [Client #2] Round 4: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:09:53,871 (client:440) INFO: [Client #2] Round 4: global adapter 已被服务端聚合更新
+2026-09-20 20:09:53,871 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:09:53,887 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:09:54,455 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:09:56,708 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:10:00,194 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:10:00,211 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:10:08,465 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:10:09,370 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.0991, 训练时间: 14.54秒
+2026-09-20 20:10:09,398 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:10:09,405 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 4), 参数数量: 148
+2026-09-20 20:10:09,419 (client:545) INFO: {'Role': 'Client #2', 'Round': 4, 'Results_raw': {'train_loss': 395.675786, 'train_total': 360, 'train_avg_loss': 1.099099, 'train_training_time': 14.544648, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:10:09,460 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 5).
+2026-09-20 20:10:09,462 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 5).
+2026-09-20 20:10:09,488 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:10:09,488 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:10:09,811 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:10:09,811 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:10:09,811 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:10:09,812 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:10:09,882 (server:888) INFO: Training B matrices with learning rate: 0.000496, epochs: 1, weight decay: 0.05
+2026-09-20 20:10:09,902 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:10:09,916 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:10:09,926 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:10:09,930 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:10:09,936 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:10:11,191 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:10:12,109 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:10:13,025 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:10:13,942 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 105.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 216.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:10:14,961 (server:1140) INFO: Epoch 1/1 completed in 5.02s, Effective B-train batches: 1, Average Loss: 1.1235
+2026-09-20 20:10:15,307 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.2016, max=0.0449, avg=0.0445
+2026-09-20 20:10:15,307 (server:1156) INFO: B matrices training completed in 5.37s
+2026-09-20 20:10:15,315 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:10:15,356 (server:451) INFO: ----------- Starting a new training round (Round #5) -------------
+2026-09-20 20:10:15,378 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:10:15,392 (client:433) INFO: [Client #3] Round 5: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:10:15,393 (client:440) INFO: [Client #3] Round 5: global adapter 已被服务端聚合更新
+2026-09-20 20:10:15,393 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:10:15,409 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:10:16,252 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:10:18,665 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:10:22,180 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:10:22,197 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:10:30,503 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:10:31,398 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1119, 训练时间: 15.06秒
+2026-09-20 20:10:31,434 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:10:31,442 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 5), 参数数量: 148
+2026-09-20 20:10:31,456 (client:545) INFO: {'Role': 'Client #3', 'Round': 5, 'Results_raw': {'train_loss': 400.281069, 'train_total': 360, 'train_avg_loss': 1.111892, 'train_training_time': 15.063322, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:10:31,465 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:10:31,480 (client:433) INFO: [Client #1] Round 5: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:10:31,480 (client:440) INFO: [Client #1] Round 5: global adapter 已被服务端聚合更新
+2026-09-20 20:10:31,480 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:10:31,496 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:10:32,063 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:10:34,419 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:10:37,916 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:10:37,933 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:10:46,177 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:10:47,079 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1083, 训练时间: 14.65秒
+2026-09-20 20:10:47,112 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:10:47,120 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 5), 参数数量: 148
+2026-09-20 20:10:47,134 (client:545) INFO: {'Role': 'Client #1', 'Round': 5, 'Results_raw': {'train_loss': 398.996933, 'train_total': 360, 'train_avg_loss': 1.108325, 'train_training_time': 14.650562, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:10:47,143 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:10:47,158 (client:433) INFO: [Client #2] Round 5: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:10:47,158 (client:440) INFO: [Client #2] Round 5: global adapter 已被服务端聚合更新
+2026-09-20 20:10:47,158 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:10:47,174 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:10:47,745 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:10:50,209 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:10:53,688 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:10:53,705 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:11:01,956 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:11:02,847 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1226, 训练时间: 14.75秒
+2026-09-20 20:11:02,880 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:11:02,887 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 5), 参数数量: 148
+2026-09-20 20:11:02,901 (client:545) INFO: {'Role': 'Client #2', 'Round': 5, 'Results_raw': {'train_loss': 404.15064, 'train_total': 360, 'train_avg_loss': 1.122641, 'train_training_time': 14.750951, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:11:02,943 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 6).
+2026-09-20 20:11:02,945 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 6).
+2026-09-20 20:11:02,972 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:11:02,972 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:11:03,295 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:11:03,295 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:11:03,295 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:11:03,296 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:11:03,366 (server:888) INFO: Training B matrices with learning rate: 0.000495, epochs: 1, weight decay: 0.05
+2026-09-20 20:11:03,389 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:11:03,403 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:11:03,413 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:11:03,417 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:11:03,425 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:11:04,653 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:11:05,567 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:11:06,480 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:11:07,388 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:11:08,401 (server:1140) INFO: Epoch 1/1 completed in 4.98s, Effective B-train batches: 1, Average Loss: 1.149
+2026-09-20 20:11:08,748 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.1943, max=0.0448, avg=0.0444
+2026-09-20 20:11:08,748 (server:1156) INFO: B matrices training completed in 5.32s
+2026-09-20 20:11:08,756 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:11:08,795 (server:451) INFO: ----------- Starting a new training round (Round #6) -------------
+2026-09-20 20:11:08,817 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:11:08,832 (client:433) INFO: [Client #1] Round 6: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:11:08,832 (client:440) INFO: [Client #1] Round 6: global adapter 已被服务端聚合更新
+2026-09-20 20:11:08,832 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:11:08,848 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:11:09,690 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:11:11,922 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:11:15,415 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:11:15,432 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:11:23,690 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:11:24,578 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.14, 训练时间: 14.81秒
+2026-09-20 20:11:24,609 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:11:24,617 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 6), 参数数量: 148
+2026-09-20 20:11:24,631 (client:545) INFO: {'Role': 'Client #1', 'Round': 6, 'Results_raw': {'train_loss': 410.407468, 'train_total': 360, 'train_avg_loss': 1.140021, 'train_training_time': 14.811905, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:11:24,642 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:11:24,657 (client:433) INFO: [Client #3] Round 6: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:11:24,657 (client:440) INFO: [Client #3] Round 6: global adapter 已被服务端聚合更新
+2026-09-20 20:11:24,657 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:11:24,673 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:11:25,235 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:11:27,478 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:11:30,983 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:11:31,000 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:11:39,259 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:11:40,154 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1435, 训练时间: 14.56秒
+2026-09-20 20:11:40,185 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:11:40,192 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 6), 参数数量: 148
+2026-09-20 20:11:40,206 (client:545) INFO: {'Role': 'Client #3', 'Round': 6, 'Results_raw': {'train_loss': 411.644506, 'train_total': 360, 'train_avg_loss': 1.143457, 'train_training_time': 14.555608, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:11:40,217 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:11:40,232 (client:433) INFO: [Client #2] Round 6: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:11:40,232 (client:440) INFO: [Client #2] Round 6: global adapter 已被服务端聚合更新
+2026-09-20 20:11:40,232 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:11:40,249 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:11:40,816 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:11:43,125 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:11:46,617 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:11:46,634 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:11:54,895 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:11:55,794 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.0911, 训练时间: 14.62秒
+2026-09-20 20:11:55,827 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:11:55,835 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 6), 参数数量: 148
+2026-09-20 20:11:55,849 (client:545) INFO: {'Role': 'Client #2', 'Round': 6, 'Results_raw': {'train_loss': 392.805253, 'train_total': 360, 'train_avg_loss': 1.091126, 'train_training_time': 14.615274, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:11:55,888 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 7).
+2026-09-20 20:11:55,890 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 7).
+2026-09-20 20:11:55,916 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:11:55,916 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:11:56,241 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:11:56,241 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:11:56,241 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:11:56,241 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:11:56,315 (server:888) INFO: Training B matrices with learning rate: 0.000494, epochs: 1, weight decay: 0.05
+2026-09-20 20:11:56,338 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:11:56,352 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:11:56,362 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:11:56,365 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:11:56,372 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:11:57,623 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:11:58,542 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:11:59,454 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:12:00,374 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:12:01,445 (server:1140) INFO: Epoch 1/1 completed in 5.07s, Effective B-train batches: 1, Average Loss: 1.0855
+2026-09-20 20:12:01,743 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.1889, max=0.0447, avg=0.0443
+2026-09-20 20:12:01,743 (server:1156) INFO: B matrices training completed in 5.37s
+2026-09-20 20:12:01,751 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:12:01,791 (server:451) INFO: ----------- Starting a new training round (Round #7) -------------
+2026-09-20 20:12:01,814 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:12:01,828 (client:433) INFO: [Client #3] Round 7: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:12:01,828 (client:440) INFO: [Client #3] Round 7: global adapter 已被服务端聚合更新
+2026-09-20 20:12:01,828 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:12:01,844 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:12:02,685 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:12:04,916 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:12:08,415 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:12:08,433 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:12:16,684 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:12:17,575 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1157, 训练时间: 14.81秒
+2026-09-20 20:12:17,607 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:12:17,615 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 7), 参数数量: 148
+2026-09-20 20:12:17,629 (client:545) INFO: {'Role': 'Client #3', 'Round': 7, 'Results_raw': {'train_loss': 401.642489, 'train_total': 360, 'train_avg_loss': 1.115674, 'train_training_time': 14.809219, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:12:17,639 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:12:17,654 (client:433) INFO: [Client #2] Round 7: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:12:17,654 (client:440) INFO: [Client #2] Round 7: global adapter 已被服务端聚合更新
+2026-09-20 20:12:17,655 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:12:17,671 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:12:18,231 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:12:20,558 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:12:24,045 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:12:24,062 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:12:32,310 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:12:33,224 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1247, 训练时间: 14.61秒
+2026-09-20 20:12:33,254 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:12:33,265 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 7), 参数数量: 148
+2026-09-20 20:12:33,279 (client:545) INFO: {'Role': 'Client #2', 'Round': 7, 'Results_raw': {'train_loss': 404.9095, 'train_total': 360, 'train_avg_loss': 1.124749, 'train_training_time': 14.609061, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:12:33,289 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:12:33,304 (client:433) INFO: [Client #1] Round 7: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:12:33,304 (client:440) INFO: [Client #1] Round 7: global adapter 已被服务端聚合更新
+2026-09-20 20:12:33,304 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:12:33,321 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:12:33,892 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:12:36,198 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:12:39,708 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:12:39,725 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:12:47,989 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:12:48,889 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1746, 训练时间: 14.64秒
+2026-09-20 20:12:48,923 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:12:48,931 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 7), 参数数量: 148
+2026-09-20 20:12:48,945 (client:545) INFO: {'Role': 'Client #1', 'Round': 7, 'Results_raw': {'train_loss': 422.867821, 'train_total': 360, 'train_avg_loss': 1.174633, 'train_training_time': 14.636942, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:12:48,987 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 8).
+2026-09-20 20:12:48,989 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 8).
+2026-09-20 20:12:49,016 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:12:49,016 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:12:49,337 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:12:49,337 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:12:49,337 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:12:49,338 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:12:49,411 (server:888) INFO: Training B matrices with learning rate: 0.000493, epochs: 1, weight decay: 0.05
+2026-09-20 20:12:49,434 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:12:49,444 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:12:49,454 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:12:49,458 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:12:49,464 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:12:50,709 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:12:51,616 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:12:52,526 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:12:53,445 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:12:54,487 (server:1140) INFO: Epoch 1/1 completed in 5.02s, Effective B-train batches: 1, Average Loss: 1.0829
+2026-09-20 20:12:54,808 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.1819, max=0.0446, avg=0.0442
+2026-09-20 20:12:54,809 (server:1156) INFO: B matrices training completed in 5.34s
+2026-09-20 20:12:54,817 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:12:54,854 (server:451) INFO: ----------- Starting a new training round (Round #8) -------------
+2026-09-20 20:12:54,876 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:12:54,890 (client:433) INFO: [Client #2] Round 8: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:12:54,891 (client:440) INFO: [Client #2] Round 8: global adapter 已被服务端聚合更新
+2026-09-20 20:12:54,891 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:12:54,907 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:12:55,745 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:12:58,090 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:13:01,586 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:13:01,603 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:13:09,869 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:13:10,764 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1164, 训练时间: 14.93秒
+2026-09-20 20:13:10,797 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:13:10,805 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 8), 参数数量: 148
+2026-09-20 20:13:10,819 (client:545) INFO: {'Role': 'Client #2', 'Round': 8, 'Results_raw': {'train_loss': 401.89561, 'train_total': 360, 'train_avg_loss': 1.116377, 'train_training_time': 14.931713, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:13:10,830 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:13:10,844 (client:433) INFO: [Client #3] Round 8: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:13:10,845 (client:440) INFO: [Client #3] Round 8: global adapter 已被服务端聚合更新
+2026-09-20 20:13:10,845 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:13:10,861 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:13:11,424 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:13:13,778 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:13:17,264 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:13:17,281 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:13:25,538 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:13:26,437 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.121, 训练时间: 14.65秒
+2026-09-20 20:13:26,471 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:13:26,479 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 8), 参数数量: 148
+2026-09-20 20:13:26,493 (client:545) INFO: {'Role': 'Client #3', 'Round': 8, 'Results_raw': {'train_loss': 403.554379, 'train_total': 360, 'train_avg_loss': 1.120984, 'train_training_time': 14.647268, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:13:26,502 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:13:26,517 (client:433) INFO: [Client #1] Round 8: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:13:26,517 (client:440) INFO: [Client #1] Round 8: global adapter 已被服务端聚合更新
+2026-09-20 20:13:26,517 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:13:26,534 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:13:27,102 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:13:29,424 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:13:32,922 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:13:32,939 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:13:41,213 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:13:42,117 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1493, 训练时间: 14.65秒
+2026-09-20 20:13:42,151 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:13:42,159 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 8), 参数数量: 148
+2026-09-20 20:13:42,173 (client:545) INFO: {'Role': 'Client #1', 'Round': 8, 'Results_raw': {'train_loss': 413.756887, 'train_total': 360, 'train_avg_loss': 1.149325, 'train_training_time': 14.648849, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:13:42,207 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 9).
+2026-09-20 20:13:42,210 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 9).
+2026-09-20 20:13:42,235 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:13:42,235 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:13:42,554 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:13:42,555 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:13:42,555 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:13:42,555 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:13:42,629 (server:888) INFO: Training B matrices with learning rate: 0.000492, epochs: 1, weight decay: 0.05
+2026-09-20 20:13:42,652 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:13:42,662 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:13:42,672 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:13:42,676 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:13:42,682 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:13:43,924 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:13:44,838 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:13:45,747 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:13:46,658 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 103.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 218.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:13:47,711 (server:1140) INFO: Epoch 1/1 completed in 5.03s, Effective B-train batches: 1, Average Loss: 1.0821
+2026-09-20 20:13:48,019 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.1785, max=0.0445, avg=0.0441
+2026-09-20 20:13:48,019 (server:1156) INFO: B matrices training completed in 5.34s
+2026-09-20 20:13:48,027 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:13:48,064 (server:451) INFO: ----------- Starting a new training round (Round #9) -------------
+2026-09-20 20:13:48,087 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:13:48,101 (client:433) INFO: [Client #2] Round 9: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:13:48,101 (client:440) INFO: [Client #2] Round 9: global adapter 已被服务端聚合更新
+2026-09-20 20:13:48,101 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:13:48,117 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:13:48,966 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:13:51,278 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:13:54,798 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:13:54,815 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:14:03,092 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:14:04,003 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1174, 训练时间: 14.94秒
+2026-09-20 20:14:04,032 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:14:04,040 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 9), 参数数量: 148
+2026-09-20 20:14:04,054 (client:545) INFO: {'Role': 'Client #2', 'Round': 9, 'Results_raw': {'train_loss': 402.253721, 'train_total': 360, 'train_avg_loss': 1.117371, 'train_training_time': 14.943863, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:14:04,063 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:14:04,077 (client:433) INFO: [Client #1] Round 9: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:14:04,077 (client:440) INFO: [Client #1] Round 9: global adapter 已被服务端聚合更新
+2026-09-20 20:14:04,078 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:14:04,094 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:14:04,657 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:14:07,181 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:14:10,665 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:14:10,682 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:14:18,940 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:14:19,846 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1425, 训练时间: 14.82秒
+2026-09-20 20:14:19,882 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:14:19,889 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 9), 参数数量: 148
+2026-09-20 20:14:19,903 (client:545) INFO: {'Role': 'Client #1', 'Round': 9, 'Results_raw': {'train_loss': 411.302999, 'train_total': 360, 'train_avg_loss': 1.142508, 'train_training_time': 14.815305, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:14:19,912 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:14:19,927 (client:433) INFO: [Client #3] Round 9: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:14:19,927 (client:440) INFO: [Client #3] Round 9: global adapter 已被服务端聚合更新
+2026-09-20 20:14:19,927 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:14:19,943 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:14:20,509 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:14:22,876 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:14:26,391 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:14:26,407 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:14:34,702 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:14:35,597 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.108, 训练时间: 14.73秒
+2026-09-20 20:14:35,632 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:14:35,639 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 9), 参数数量: 148
+2026-09-20 20:14:35,654 (client:545) INFO: {'Role': 'Client #3', 'Round': 9, 'Results_raw': {'train_loss': 398.891699, 'train_total': 360, 'train_avg_loss': 1.108032, 'train_training_time': 14.728692, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:14:35,688 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 10).
+2026-09-20 20:14:35,690 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 10).
+2026-09-20 20:14:35,719 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:14:35,719 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:14:36,043 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:14:36,043 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:14:36,043 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:14:36,043 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:14:36,113 (server:888) INFO: Training B matrices with learning rate: 0.000491, epochs: 1, weight decay: 0.05
+2026-09-20 20:14:36,134 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:14:36,148 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:14:36,158 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:14:36,161 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:14:36,167 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:14:37,402 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:14:38,311 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:14:39,220 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:14:40,126 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:14:41,134 (server:1140) INFO: Epoch 1/1 completed in 4.97s, Effective B-train batches: 1, Average Loss: 1.0956
+2026-09-20 20:14:41,488 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.1688, max=0.0444, avg=0.044
+2026-09-20 20:14:41,488 (server:1156) INFO: B matrices training completed in 5.32s
+2026-09-20 20:14:41,496 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:14:41,536 (server:451) INFO: ----------- Starting a new training round (Round #10) -------------
+2026-09-20 20:14:41,558 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:14:41,572 (client:433) INFO: [Client #2] Round 10: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:14:41,573 (client:440) INFO: [Client #2] Round 10: global adapter 已被服务端聚合更新
+2026-09-20 20:14:41,573 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:14:41,588 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:14:42,428 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:14:44,747 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:14:48,221 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:14:48,238 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:14:56,503 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:14:57,402 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1249, 训练时间: 14.88秒
+2026-09-20 20:14:57,436 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:14:57,444 (client:532) INFO: [Client #2] 已缓存 local adapter (Round 10), 参数数量: 148
+2026-09-20 20:14:57,458 (client:545) INFO: {'Role': 'Client #2', 'Round': 10, 'Results_raw': {'train_loss': 404.967373, 'train_total': 360, 'train_avg_loss': 1.124909, 'train_training_time': 14.883376, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:14:57,467 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:14:57,482 (client:433) INFO: [Client #3] Round 10: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:14:57,482 (client:440) INFO: [Client #3] Round 10: global adapter 已被服务端聚合更新
+2026-09-20 20:14:57,482 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:14:57,498 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:14:58,065 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:15:00,418 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:15:03,894 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:15:03,911 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:15:12,153 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:15:13,060 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1317, 训练时间: 14.62秒
+2026-09-20 20:15:13,087 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:15:13,094 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 10), 参数数量: 148
+2026-09-20 20:15:13,109 (client:545) INFO: {'Role': 'Client #3', 'Round': 10, 'Results_raw': {'train_loss': 407.422274, 'train_total': 360, 'train_avg_loss': 1.131729, 'train_training_time': 14.623883, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:15:13,119 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:15:13,134 (client:433) INFO: [Client #1] Round 10: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:15:13,134 (client:440) INFO: [Client #1] Round 10: global adapter 已被服务端聚合更新
+2026-09-20 20:15:13,134 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:15:13,150 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:15:13,718 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:15:16,288 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:15:19,811 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:15:19,828 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:15:28,097 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:15:28,998 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1224, 训练时间: 14.92秒
+2026-09-20 20:15:29,035 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:15:29,043 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 10), 参数数量: 148
+2026-09-20 20:15:29,057 (client:545) INFO: {'Role': 'Client #1', 'Round': 10, 'Results_raw': {'train_loss': 404.051665, 'train_total': 360, 'train_avg_loss': 1.122366, 'train_training_time': 14.915701, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:15:29,097 (lora_aggregator:165) INFO: Updated 72 global LoRA A matrix parameters with aggregated client values (round 11).
+2026-09-20 20:15:29,099 (lora_aggregator:190) INFO: Updated 72 B matrix params, zeroed 0 (round 11).
+2026-09-20 20:15:29,125 (server:668) INFO: Starting B matrices generation on device: cuda:0
+2026-09-20 20:15:29,125 (server:671) INFO: Step 1: Collecting aggregated client B matrices for fine-tuning
+2026-09-20 20:15:29,448 (server:688) INFO: Step 2: Training B matrices with public dataset to learn common knowledge
+2026-09-20 20:15:29,448 (server:694) INFO: Model: FacebookAI/roberta-large, Task: mnli, B-train task: mnli
+2026-09-20 20:15:29,448 (server:699) INFO: Reusing cached preprocessed dataset for B matrix training
+2026-09-20 20:15:29,449 (server:864) INFO: Created DataLoader: batch_size=64, num_workers=4, pin_memory=True
+2026-09-20 20:15:29,518 (server:888) INFO: Training B matrices with learning rate: 0.00049, epochs: 1, weight decay: 0.05
+2026-09-20 20:15:29,539 (server:917) INFO: Initializing/loading B matrices
+2026-09-20 20:15:29,553 (server:960) INFO: Setting up B matrix training configuration
+2026-09-20 20:15:29,563 (server:980) INFO: Unfrozen 72 B matrix parameters for training
+2026-09-20 20:15:29,567 (server:994) INFO: Saved 72 initial B params as proximal anchor, mu=0.5
+2026-09-20 20:15:29,573 (server:1035) INFO: Start training B matrices on server using 300 samples for 1 epochs
+2026-09-20 20:15:30,816 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:15:31,726 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:15:32,637 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:15:33,551 (server:1065) WARNING: Error during forward pass: CUDA out of memory. Tried to allocate 256.0 MiB. GPU 0 has a total capacity of 44.42 GiB of which 101.0 MiB is free. Process 3687415 has 15.66 GiB memory in use. Including non-PyTorch memory, this process has 28.63 GiB memory in use. Of the allocated memory 28.1 GiB is allocated by PyTorch, and 220.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). Skipping batch
+2026-09-20 20:15:34,589 (server:1140) INFO: Epoch 1/1 completed in 5.02s, Effective B-train batches: 1, Average Loss: 1.0808
+2026-09-20 20:15:34,912 (server:1150) INFO: [B-Training] B matrix drift from aggregated: total=3.1638, max=0.0443, avg=0.0439
+2026-09-20 20:15:34,913 (server:1156) INFO: B matrices training completed in 5.34s
+2026-09-20 20:15:34,920 (server:1167) INFO: Returning complete LoRA parameters (A+B matrices)
+2026-09-20 20:15:34,958 (server:451) INFO: ----------- Starting a new training round (Round #11) -------------
+2026-09-20 20:15:34,980 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:15:34,994 (client:433) INFO: [Client #1] Round 11: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:15:34,994 (client:440) INFO: [Client #1] Round 11: global adapter 已被服务端聚合更新
+2026-09-20 20:15:34,994 (client:455) INFO: [Client #1] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:15:35,010 (client:485) INFO: [Client #1] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:15:35,852 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:15:38,192 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:15:41,686 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:15:41,703 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:15:49,983 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:15:50,890 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1158, 训练时间: 14.94秒
+2026-09-20 20:15:50,924 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:15:50,932 (client:532) INFO: [Client #1] 已缓存 local adapter (Round 11), 参数数量: 148
+2026-09-20 20:15:50,946 (client:545) INFO: {'Role': 'Client #1', 'Round': 11, 'Results_raw': {'train_loss': 401.69034, 'train_total': 360, 'train_avg_loss': 1.115807, 'train_training_time': 14.942536, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:15:50,955 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:15:50,970 (client:433) INFO: [Client #3] Round 11: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:15:50,970 (client:440) INFO: [Client #3] Round 11: global adapter 已被服务端聚合更新
+2026-09-20 20:15:50,970 (client:455) INFO: [Client #3] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:15:50,986 (client:485) INFO: [Client #3] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:15:51,550 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:15:53,879 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:15:57,372 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:15:57,389 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:16:05,632 (trainer:900) INFO: 训练结束时显存使用: 1.54 GB, 峰值显存: 28.3 GB
+2026-09-20 20:16:06,540 (trainer:959) INFO: 训练完成 - 轮次: 0, 样本数: 360, 平均损失: 1.1647, 训练时间: 14.62秒
+2026-09-20 20:16:06,575 (trainer:1171) INFO: [Trainer] 上传全局LoRA参数: global, 数量: 148
+2026-09-20 20:16:06,583 (client:532) INFO: [Client #3] 已缓存 local adapter (Round 11), 参数数量: 148
+2026-09-20 20:16:06,597 (client:545) INFO: {'Role': 'Client #3', 'Round': 11, 'Results_raw': {'train_loss': 419.304494, 'train_total': 360, 'train_avg_loss': 1.164735, 'train_training_time': 14.615006, 'train_eval_skipped': 1, 'train_eval_interval': 100}}
+2026-09-20 20:16:06,606 (trainer:402) INFO: 下载参数时保留所有 148 个参数
+2026-09-20 20:16:06,621 (client:433) INFO: [Client #2] Round 11: 服务端广播中包含 148 个 global adapter 参数, 客户端模型中有 148 个 global adapter 参数
+2026-09-20 20:16:06,621 (client:440) INFO: [Client #2] Round 11: global adapter 已被服务端聚合更新
+2026-09-20 20:16:06,621 (client:455) INFO: [Client #2] 恢复 local adapter (训练前), 参数数量: 148
+2026-09-20 20:16:06,637 (client:485) INFO: [Client #2] 进入阶段一：训练本地LoRA (前5步)
+2026-09-20 20:16:07,204 (trainer:505) INFO: 训练开始时显存使用: 1.54 GB
+2026-09-20 20:16:09,564 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个
+2026-09-20 20:16:13,042 (trainer:819) INFO: [Trainer] 完成阶段一，切换到阶段二：训练全局LoRA
+2026-09-20 20:16:13,060 (trainer:137) INFO: [Trainer] 已同步优化器: 参数从 148 个变更为 148 个

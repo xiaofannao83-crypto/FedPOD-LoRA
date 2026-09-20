@@ -1,0 +1,218 @@
+# ---------------------------
+# Basic Settings
+# ---------------------------
+seed: 337555
+use_gpu: True
+device: 0
+outdir: exp
+expname: roberta-large@huggingface_llm_on_mnli@glue_lr0.005_lstep15
+
+# ---------------------------
+# Early Stopping
+# ---------------------------
+early_stop:
+  patience: 30                     
+  delta: 0.0
+  improve_indicator_mode: "best"
+
+# ---------------------------
+# Federated Learning Settings
+# ---------------------------
+federate:
+  freeze_A: False
+  mode: standalone        
+  method: lora          
+  client_num: 3          
+  total_round_num: 500   
+  save_to: "glue.ckpt/glue_roberta_large_lora_mnli_target90.ckpt"
+  save_client_model: True
+  share_local_model: True
+  online_aggr: False
+  unseen_clients_rate: 0.0  
+  sample_client_rate: 1.0   
+
+# ---------------------------
+# FedProx / Proximal Optimization Settings
+# ---------------------------
+fedprox:
+  use: True                    
+  mu: 2.0                      
+  mu_max_multiplier: 1.0      
+  constrain: 'B'
+# ---------------------------
+# Personalization Settings
+# ---------------------------
+personalization:
+  local_param: []          
+  share_non_trainable_para: False  
+  upload_lora_A_only: False        
+
+# ---------------------------
+# Data Settings
+# ---------------------------
+data:
+  root: data/
+  type: "mnli@glue"
+  matched: True
+  splitter: 'lda'                  # Data splitter: "lda", "iid", "dirichlet", etc.
+  splitter_args: [{"alpha": 0.5}]  
+
+# ---------------------------
+# LLM Settings
+# ---------------------------
+llm:
+  tok_len: 256                     
+  max_seq_len: 512                 
+  
+  # HuggingFace settings
+  hf:
+    quantization:
+      load_in_4bit: False         
+      load_in_8bit: False         
+      compute_dtype: "float16"     
+      quant_type: "nf4"          
+      use_double_quant: True       
+  
+
+  adapter:
+    use: True
+    dual_lora: True
+    local_adapter_name: "local"
+    global_adapter_name: "global"
+    args:
+      - adapter_package: "peft"
+        adapter_method: "lora"
+        r: 8                      
+        lora_alpha: 16            
+        lora_dropout: 0.05         
+        bias: "none"
+        target_modules:
+          - "query"
+          - "key"
+          - "value"
+
+  # Server-side B matrix training settings
+  server_b_train:
+    enabled: True
+    lr: 5e-4                
+    min_lr: 5e-6          
+    epochs: 1             
+    batch_size: 64
+    weight_decay: 0.05
+    max_samples: 300      
+    num_workers: 4
+    pin_memory: True
+    proximal_mu: 0.5         
+
+# ---------------------------
+# Dataloader Settings
+# ---------------------------
+dataloader:
+  batch_size: 24                 # Training batch size
+  eval_batch_size: 256             # Evaluation batch size
+  shuffle: True                    # Shuffle training data
+  num_workers: 4                   # Number of data loading workers
+  pin_memory: True                 # Pin memory for faster transfer
+
+# ---------------------------
+# Model Settings
+# ---------------------------
+model:
+  type: "FacebookAI/roberta-large@huggingface_llm"
+  use_lora: True
+  freeze_base: True               
+  init_global_lora_zero: True     
+
+# ---------------------------
+# Training Settings
+# ---------------------------
+train:
+  local_update_steps: 15          
+  batch_or_epoch: batch           
+  
+  # Gradient accumulation
+  grad_accum_steps: 1             
+  
+  # Optimizer settings
+  optimizer:
+    type: AdamW                    
+    lr: 0.005                     
+    weight_decay: 0.01             
+    betas: [0.9, 0.999]          
+    eps: 1e-08                   
+  
+
+  scheduler:
+    type: CosineAnnealingLR
+    T_max: 7500                 
+    eta_min: 0.000005             
+    warmup_ratio: 0.2             
+    warmup_steps: 0
+  
+  # Mixed precision training
+  is_enable_half: False           
+  use_bf16: False                 
+# ---------------------------
+# Gradient Settings
+# ---------------------------
+grad:
+  grad_clip: 1.0                  
+  grad_clip_type: "norm"          
+
+# ---------------------------
+# Loss Function Settings
+# ---------------------------
+criterion:
+  type: CrossEntropyLoss
+  label_smoothing: 0.05           
+
+# ---------------------------
+# Trainer Settings
+# ---------------------------
+trainer:
+  type: gluetrainer                
+  task_type: "classification"     
+
+  # Logging settings
+  log_freq: 20                    
+  save_freq: 500                    
+
+
+fedswa:
+  use: False       
+
+# ---------------------------
+# Evaluation Settings
+# ---------------------------
+eval:
+  freq: 20                         # Evaluate every N rounds
+  split: ["val"]                   # Splits to evaluate: "train", "val", "test"
+  metrics: ["accuracy"]            # Metrics to compute
+  count_flops: False               # Count FLOPs during evaluation
+  best_res_update_round_wise_key: "val_accuracy"  # Metric for best model selection
+  
+  # Local training set evaluation
+  local_train_eval_interval: 20    # Evaluate local training set every N rounds
+
+# ---------------------------
+# Monitoring Settings
+# ---------------------------
+monitor:
+  wandb:
+    use: False                     # Enable Weights & Biases logging
+    project: "fedpod-lora-mnli"     # W&B project name
+    entity: null                   # W&B entity
+    client_train_info: True        # Log client training info
+
+# ---------------------------
+# Debug Settings
+# ---------------------------
+debug:
+  enable: False                    # Enable debug mode
+  verbose: False                   # Enable verbose logging
+  profile: False                   # Enable profiling
+
+ipeline (core FedPOD-LoRA mechanism).
+# ---------------------------
+fedopt:
+  use: False
